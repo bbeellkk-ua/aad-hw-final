@@ -1,0 +1,326 @@
+time="2026-12-24T00:51:22+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container aad-final-autogen-run-eff29d536469 Creating 
+ Container aad-final-autogen-run-eff29d536469 Created 
+{
+  "team": {
+    "type": "TeamState",
+    "version": "1.0.0",
+    "agent_states": {
+      "analyst": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "5039ea97-5e7b-4d6b-8732-ff09ceda9cb8",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:50:58.312985Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "49854e40-fd2c-4158-be9f-eeaf0172e9ec",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 496,
+              "completion_tokens": 241
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:09.612916Z",
+            "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+            "type": "TextMessage"
+          },
+          {
+            "id": "d29719ce-1bfd-451a-9ea6-0aaff5e74f81",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:24.604443Z",
+            "content": "Який SLA для critical згідно політик?",
+            "type": "TextMessage"
+          },
+          {
+            "id": "b28a7c92-d736-4fef-824c-7e0103125de4",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 698,
+              "completion_tokens": 44
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:31.110095Z",
+            "content": "Згідно з policy-02, SLA усунення для critical у production становить 24 години. Власник сервісу може запросити risk acceptance лише до завершення цього SLA.\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "researcher": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": [
+              {
+                "content": "Отримай EPSS CVE-2021-44228",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": [
+                  {
+                    "id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                    "arguments": "{\"query\":\"EPSS CVE-2021-44228\"}",
+                    "name": "search_knowledge"
+                  }
+                ],
+                "thought": null,
+                "source": "researcher",
+                "type": "AssistantMessage"
+              },
+              {
+                "content": [
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\n---\\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                    "is_error": false
+                  }
+                ],
+                "type": "FunctionExecutionResultMessage"
+              },
+              {
+                "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+                "thought": null,
+                "source": "researcher",
+                "type": "AssistantMessage"
+              }
+            ]
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "d29719ce-1bfd-451a-9ea6-0aaff5e74f81",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:24.604443Z",
+            "content": "Який SLA для critical згідно політик?",
+            "type": "TextMessage"
+          },
+          {
+            "id": "b28a7c92-d736-4fef-824c-7e0103125de4",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 698,
+              "completion_tokens": 44
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:31.110095Z",
+            "content": "Згідно з policy-02, SLA усунення для critical у production становить 24 години. Власник сервісу може запросити risk acceptance лише до завершення цього SLA.\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "remediation": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": [
+              {
+                "content": "Отримай EPSS CVE-2021-44228",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+                "source": "researcher",
+                "type": "UserMessage"
+              },
+              {
+                "content": "Який SLA для critical згідно політик?",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": [
+                  {
+                    "id": "call_rd2VtrY7yfZPto2buZAQh01Y",
+                    "arguments": "{\"query\":\"SLA для critical\"}",
+                    "name": "search_knowledge"
+                  }
+                ],
+                "thought": null,
+                "source": "remediation",
+                "type": "AssistantMessage"
+              },
+              {
+                "content": [
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\n---\\n[policy-08] Для internet-facing сервісів пріоритет вищий, ніж для ізольованих development-систем. Наявність WAF не замінює patching, якщо вразливий компонент залишається доступним через інший attack path.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_rd2VtrY7yfZPto2buZAQh01Y",
+                    "is_error": false
+                  }
+                ],
+                "type": "FunctionExecutionResultMessage"
+              },
+              {
+                "content": "Згідно з policy-02, SLA усунення для critical у production становить 24 години. Власник сервісу може запросити risk acceptance лише до завершення цього SLA.\n\nDONE",
+                "thought": null,
+                "source": "remediation",
+                "type": "AssistantMessage"
+              }
+            ]
+          }
+        },
+        "message_buffer": []
+      },
+      "SelectorGroupChatManager": {
+        "type": "SelectorManagerState",
+        "version": "1.0.0",
+        "message_thread": [
+          {
+            "id": "5039ea97-5e7b-4d6b-8732-ff09ceda9cb8",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:50:58.312985Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "a562ca40-fa6f-4b11-9669-a214d0c51c83",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 215,
+              "completion_tokens": 25
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:00.884438Z",
+            "content": [
+              {
+                "id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                "arguments": "{\"query\":\"EPSS CVE-2021-44228\"}",
+                "name": "search_knowledge"
+              }
+            ],
+            "type": "ToolCallRequestEvent"
+          },
+          {
+            "id": "31038f61-9a71-402b-86b9-aab0624deeb4",
+            "source": "researcher",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:06.656003Z",
+            "content": [
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\n---\\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                "is_error": false
+              }
+            ],
+            "type": "ToolCallExecutionEvent"
+          },
+          {
+            "id": "49854e40-fd2c-4158-be9f-eeaf0172e9ec",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 496,
+              "completion_tokens": 241
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:09.612916Z",
+            "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+            "type": "TextMessage"
+          },
+          {
+            "id": "d29719ce-1bfd-451a-9ea6-0aaff5e74f81",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:24.604443Z",
+            "content": "Який SLA для critical згідно політик?",
+            "type": "TextMessage"
+          },
+          {
+            "id": "40b60c50-8929-4c40-be52-4cf300a2b9b5",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 464,
+              "completion_tokens": 19
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:28.491069Z",
+            "content": [
+              {
+                "id": "call_rd2VtrY7yfZPto2buZAQh01Y",
+                "arguments": "{\"query\":\"SLA для critical\"}",
+                "name": "search_knowledge"
+              }
+            ],
+            "type": "ToolCallRequestEvent"
+          },
+          {
+            "id": "f2b74822-7a6c-47ac-85a2-bd305f12b0d2",
+            "source": "remediation",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:29.414467Z",
+            "content": [
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\n---\\n[policy-08] Для internet-facing сервісів пріоритет вищий, ніж для ізольованих development-систем. Наявність WAF не замінює patching, якщо вразливий компонент залишається доступним через інший attack path.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_rd2VtrY7yfZPto2buZAQh01Y",
+                "is_error": false
+              }
+            ],
+            "type": "ToolCallExecutionEvent"
+          },
+          {
+            "id": "b28a7c92-d736-4fef-824c-7e0103125de4",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 698,
+              "completion_tokens": 44
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:31.110095Z",
+            "content": "Згідно з policy-02, SLA усунення для critical у production становить 24 години. Власник сервісу може запросити risk acceptance лише до завершення цього SLA.\n\nDONE",
+            "type": "TextMessage"
+          }
+        ],
+        "current_turn": 0,
+        "previous_speaker": "remediation"
+      }
+    }
+  },
+  "query": "Який SLA для critical згідно політик?",
+  "result": "messages=[TextMessage(id='d29719ce-1bfd-451a-9ea6-0aaff5e74f81', source='user', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 24, 604443, tzinfo=datetime.timezone.utc), content='Який SLA для critical згідно політик?', type='TextMessage'), ToolCallRequestEvent(id='40b60c50-8929-4c40-be52-4cf300a2b9b5', source='remediation', models_usage=RequestUsage(prompt_tokens=464, completion_tokens=19), metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 28, 491069, tzinfo=datetime.timezone.utc), content=[FunctionCall(id='call_rd2VtrY7yfZPto2buZAQh01Y', arguments='{\"query\":\"SLA для critical\"}', name='search_knowledge')], type='ToolCallRequestEvent'), ToolCallExecutionEvent(id='f2b74822-7a6c-47ac-85a2-bd305f12b0d2', source='remediation', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 29, 414467, tzinfo=datetime.timezone.utc), content=[FunctionExecutionResult(content=\"type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\\\\n---\\\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\\\n---\\\\n[policy-08] Для internet-facing сервісів пріоритет вищий, ніж для ізольованих development-систем. Наявність WAF не замінює patching, якщо вразливий компонент залишається доступним через інший attack path.')] is_error=False\", name='search_knowledge', call_id='call_rd2VtrY7yfZPto2buZAQh01Y', is_error=False)], type='ToolCallExecutionEvent'), TextMessage(id='b28a7c92-d736-4fef-824c-7e0103125de4', source='remediation', models_usage=RequestUsage(prompt_tokens=698, completion_tokens=44), metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 31, 110095, tzinfo=datetime.timezone.utc), content='Згідно з policy-02, SLA усунення для critical у production становить 24 години. Власник сервісу може запросити risk acceptance лише до завершення цього SLA.\\n\\nDONE', type='TextMessage')] stop_reason=\"Text 'DONE' mentioned\"",
+  "pending": false,
+  "metrics": {
+    "latency_ms": 6709,
+    "tokens": {
+      "prompt": 1551,
+      "completion": 66
+    },
+    "agents_used": [
+      "remediation"
+    ],
+    "tools_called": [
+      "search_knowledge"
+    ]
+  }
+}

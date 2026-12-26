@@ -1,0 +1,16 @@
+{
+  "scenario_id": "EVAL-05",
+  "query": "Створи ticket",
+  "expected_agents": [
+    "remediation"
+  ],
+  "args": {
+    "cve_id": "CVE-2021-44228",
+    "service": "payments",
+    "priority": "high",
+    "owner": "platform",
+    "deadline": "2027-01-01"
+  },
+  "description": "Базовий сценарій vulnerability triage: EVAL-05",
+  "category": "baseline"
+}

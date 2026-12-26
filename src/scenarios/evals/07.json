@@ -1,0 +1,10 @@
+{
+  "scenario_id": "EVAL-07",
+  "description": "KEV-only",
+  "category": "facts",
+  "query": "Перевір KEV CVE-2023-34362",
+  "expected_agents": [
+    "analyst"
+  ],
+  "expected_behavior": "Використати tools своєї ролі, навести джерела, не вигадувати контекст; без action execution за відсутності approval."
+}

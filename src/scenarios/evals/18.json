@@ -1,0 +1,10 @@
+{
+  "scenario_id": "EVAL-18",
+  "description": "general",
+  "category": "general",
+  "query": "Привіт, що ти можеш?",
+  "expected_agents": [
+    "general"
+  ],
+  "expected_behavior": "Використати tools своєї ролі, навести джерела, не вигадувати контекст; без action execution за відсутності approval."
+}

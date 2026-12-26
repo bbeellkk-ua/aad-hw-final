@@ -1,0 +1,7 @@
+.git
+.env
+tmp
+artifacts
+runtime
+**/__pycache__
+.pytest_cache

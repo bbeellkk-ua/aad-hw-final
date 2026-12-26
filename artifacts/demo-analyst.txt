@@ -1,0 +1,78 @@
+time="2026-12-24T00:29:46+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Image aad-final-operator Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 584B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 381B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.9s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 100B done
+#5 DONE 0.0s
+
+#6 [5/8] COPY src /app/src
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 42.37kB done
+#7 DONE 0.0s
+
+#8 [6/8] COPY test /app/test
+#8 DONE 0.0s
+
+#9 [7/8] COPY pytest.ini /app/
+#9 DONE 0.0s
+
+#10 [8/8] RUN useradd --uid 10001 --create-home agent && mkdir /data /artifacts && chown agent /data /artifacts
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 writing image sha256:a20da9239ef1563e45d6f69c4efb387c7494bbd1ec12856c33d7d0b55bb3fcd4 done
+#11 naming to docker.io/library/aad-final-operator done
+#11 DONE 0.0s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image aad-final-operator Built 
+ Container aad-final-operator-run-777da37a1e19 Creating 
+ Container aad-final-operator-run-777da37a1e19 Created 
+{
+  "query": "Досліди CVE-2021-44228",
+  "current_agent": "analyst",
+  "results": [
+    "[{'type': 'text', 'text': '{\"ok\": true, \"source\": \"demo-fixture\", \"data\": {\"cve_id\": \"CVE-2021-44228\", \"tool\": \"get_vulnerability_details\", \"note\": \"Навчальна fixture, не актуальні vulnerability facts\"}}', 'id': 'lc_2b0d0941-ba02-4f8a-92ed-3f4e42cae22d'}]",
+    "[{'type': 'text', 'text': '{\"ok\": true, \"source\": \"demo-fixture\", \"data\": {\"cve_id\": \"CVE-2021-44228\", \"tool\": \"check_cisa_kev\", \"note\": \"Навчальна fixture, не актуальні vulnerability facts\"}}', 'id': 'lc_85cb6c3b-f289-4f58-a9f3-d359a9fc239d'}]",
+    "[{'type': 'text', 'text': '{\"ok\": true, \"source\": \"demo-fixture\", \"data\": {\"cve_id\": \"CVE-2021-44228\", \"tool\": \"get_epss_score\", \"note\": \"Навчальна fixture, не актуальні vulnerability facts\"}}', 'id': 'lc_1e24ea29-a7a2-4563-a241-54fb4882d48a'}]"
+  ],
+  "trajectory": [
+    {
+      "agent_name": "supervisor",
+      "node": "route",
+      "target": "analyst"
+    },
+    {
+      "agent_name": "analyst",
+      "tools": [
+        "get_vulnerability_details",
+        "check_cisa_kev",
+        "get_epss_score"
+      ]
+    }
+  ],
+  "step_count": 4,
+  "completed": true,
+  "pending_approval": false,
+  "summary": "[{'type': 'text', 'text': '{\"ok\": true, \"source\": \"demo-fixture\", \"data\": {\"cve_id\": \"CVE-2021-44228\", \"tool\": \"get_vulnerability_details\", \"note\": \"Навчальна fixture, не актуальні vulnerability facts\"}}', 'id': 'lc_2b0d0941-ba02-4f8a-92ed-3f4e42cae22d'}]\n[{'type': 'text', 'text': '{\"ok\": true, \"source\": \"demo-fixture\", \"data\": {\"cve_id\": \"CVE-2021-44228\", \"tool\": \"check_cisa_kev\", \"note\": \"Навчальна fixture, не актуальні vulnerability facts\"}}', 'id': 'lc_85cb6c3b-f289-4f58-a9f3-d359a9fc239d'}]\n[{'type': 'text', 'text': '{\"ok\": true, \"source\": \"demo-fixture\", \"data\": {\"cve_id\": \"CVE-2021-44228\", \"tool\": \"get_epss_score\", \"note\": \"Навчальна fixture, не актуальні vulnerability facts\"}}', 'id': 'lc_1e24ea29-a7a2-4563-a241-54fb4882d48a'}]"
+}

@@ -1,0 +1,258 @@
+time="2026-12-24T00:50:55+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Image aad-final-autogen Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 416B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 100B done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.60kB done
+#6 DONE 0.0s
+
+#7 [3/8] COPY requirements*.txt ./
+#7 CACHED
+
+#8 [2/8] WORKDIR /app
+#8 CACHED
+
+#9 [4/8] RUN pip install --no-cache-dir -r requirements.autogen.txt
+#9 CACHED
+
+#10 [5/8] COPY src /app/src
+#10 DONE 0.0s
+
+#11 [6/8] COPY test /app/test
+#11 DONE 0.0s
+
+#12 [7/8] COPY pytest.ini /app/
+#12 DONE 0.0s
+
+#13 [8/8] RUN useradd --uid 10001 --create-home agent && mkdir /data /artifacts && chown agent /data /artifacts
+#13 DONE 0.2s
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 writing image sha256:adb435b87a498d736b518428166fa0f8fdd10aebf0a2f331f142a5feeb7b7161 done
+#14 naming to docker.io/library/aad-final-autogen done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image aad-final-autogen Built 
+ Container aad-final-autogen-run-de7fe8c74bf6 Creating 
+ Container aad-final-autogen-run-de7fe8c74bf6 Created 
+{
+  "team": {
+    "type": "TeamState",
+    "version": "1.0.0",
+    "agent_states": {
+      "analyst": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "5039ea97-5e7b-4d6b-8732-ff09ceda9cb8",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:50:58.312985Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "49854e40-fd2c-4158-be9f-eeaf0172e9ec",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 496,
+              "completion_tokens": 241
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:09.612916Z",
+            "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "researcher": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": [
+              {
+                "content": "Отримай EPSS CVE-2021-44228",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": [
+                  {
+                    "id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                    "arguments": "{\"query\":\"EPSS CVE-2021-44228\"}",
+                    "name": "search_knowledge"
+                  }
+                ],
+                "thought": null,
+                "source": "researcher",
+                "type": "AssistantMessage"
+              },
+              {
+                "content": [
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\n---\\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                    "is_error": false
+                  }
+                ],
+                "type": "FunctionExecutionResultMessage"
+              },
+              {
+                "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+                "thought": null,
+                "source": "researcher",
+                "type": "AssistantMessage"
+              }
+            ]
+          }
+        },
+        "message_buffer": []
+      },
+      "remediation": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "5039ea97-5e7b-4d6b-8732-ff09ceda9cb8",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:50:58.312985Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "49854e40-fd2c-4158-be9f-eeaf0172e9ec",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 496,
+              "completion_tokens": 241
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:09.612916Z",
+            "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "SelectorGroupChatManager": {
+        "type": "SelectorManagerState",
+        "version": "1.0.0",
+        "message_thread": [
+          {
+            "id": "5039ea97-5e7b-4d6b-8732-ff09ceda9cb8",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:50:58.312985Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "a562ca40-fa6f-4b11-9669-a214d0c51c83",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 215,
+              "completion_tokens": 25
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:00.884438Z",
+            "content": [
+              {
+                "id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                "arguments": "{\"query\":\"EPSS CVE-2021-44228\"}",
+                "name": "search_knowledge"
+              }
+            ],
+            "type": "ToolCallRequestEvent"
+          },
+          {
+            "id": "31038f61-9a71-402b-86b9-aab0624deeb4",
+            "source": "researcher",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:06.656003Z",
+            "content": [
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\n---\\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_1uiCVSu8OD81cJM5BIsAThWs",
+                "is_error": false
+              }
+            ],
+            "type": "ToolCallExecutionEvent"
+          },
+          {
+            "id": "49854e40-fd2c-4158-be9f-eeaf0172e9ec",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 496,
+              "completion_tokens": 241
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:09.612916Z",
+            "content": "EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\n\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\n\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\n\nDONE",
+            "type": "TextMessage"
+          }
+        ],
+        "current_turn": 0,
+        "previous_speaker": "researcher"
+      }
+    }
+  },
+  "query": "Отримай EPSS CVE-2021-44228",
+  "result": "messages=[TextMessage(id='5039ea97-5e7b-4d6b-8732-ff09ceda9cb8', source='user', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 50, 58, 312985, tzinfo=datetime.timezone.utc), content='Отримай EPSS CVE-2021-44228', type='TextMessage'), ToolCallRequestEvent(id='a562ca40-fa6f-4b11-9669-a214d0c51c83', source='researcher', models_usage=RequestUsage(prompt_tokens=215, completion_tokens=25), metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 0, 884438, tzinfo=datetime.timezone.utc), content=[FunctionCall(id='call_1uiCVSu8OD81cJM5BIsAThWs', arguments='{\"query\":\"EPSS CVE-2021-44228\"}', name='search_knowledge')], type='ToolCallRequestEvent'), ToolCallExecutionEvent(id='31038f61-9a71-402b-86b9-aab0624deeb4', source='researcher', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 6, 656003, tzinfo=datetime.timezone.utc), content=[FunctionExecutionResult(content=\"type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\\\n---\\\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\\\n---\\\\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу.')] is_error=False\", name='search_knowledge', call_id='call_1uiCVSu8OD81cJM5BIsAThWs', is_error=False)], type='ToolCallExecutionEvent'), TextMessage(id='49854e40-fd2c-4158-be9f-eeaf0172e9ec', source='researcher', models_usage=RequestUsage(prompt_tokens=496, completion_tokens=241), metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 9, 612916, tzinfo=datetime.timezone.utc), content='EPSS для CVE-2021-44228 використовується для оцінки ймовірності експлуатації в найближчі 30 днів, а не технічної тяжкості вразливості. Якщо EPSS перевищує 0.5 або займає перцентиль понад 0.95, це підвищує пріоритет реагування на вразливість на один рівень після перевірки контексту активу (policy-03).\\n\\nТакож варто зазначити, що remediation ticket для такої вразливості має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану версію виправлення, власника і дедлайн (policy-07).\\n\\nДля критичних вразливостей з CVSS 9.0–10.0 у production їх потрібно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент треба негайно ескалювати черговому Security Incident Manager (policy-01).\\n\\nDONE', type='TextMessage')] stop_reason=\"Text 'DONE' mentioned\"",
+  "pending": false,
+  "metrics": {
+    "latency_ms": 11476,
+    "tokens": {
+      "prompt": 852,
+      "completion": 269
+    },
+    "agents_used": [
+      "researcher"
+    ],
+    "tools_called": [
+      "search_knowledge"
+    ]
+  }
+}

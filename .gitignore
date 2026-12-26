@@ -1,0 +1,9 @@
+tmp/
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+runtime/
+chroma_db/
+tmp/chroma-check/

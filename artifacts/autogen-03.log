@@ -1,0 +1,205 @@
+time="2026-12-24T00:51:48+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container aad-final-autogen-run-23b288394b8e Creating 
+ Container aad-final-autogen-run-23b288394b8e Created 
+{
+  "team": {
+    "type": "TeamState",
+    "version": "1.0.0",
+    "agent_states": {
+      "analyst": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "1d898310-bd6a-4e6f-ac00-561de206db8b",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:49.729561Z",
+            "content": "Досліди CVE-2021-44228 і визнач SLA за внутрішніми політиками",
+            "type": "TextMessage"
+          },
+          {
+            "id": "cd9fa465-1ec8-46dc-aaa4-0b4051fa0a4c",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 494,
+              "completion_tokens": 267
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:55.230116Z",
+            "content": "Внутрішні політики визначають SLA для реагування на уразливість CVE-2021-44228 таким чином:\n\n- Оцінка критичних вразливостей (CVSS 9.0–10.0) у production має бути здійснена протягом 4 годин після виявлення. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють до чергового Security Incident Manager. ([policy-01])\n\n- Час усунення уразливості SLA для production залежить від рівня severity: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA. ([policy-02])\n\nДля ремедіації має бути створений ticket, який містить CVE, уражений сервіс і версію, severity, KEV/EPSS контекст, рекомендовану фіксовану версію, owner та deadline з посиланнями на перевірені джерела (OSV, NVD, CISA або vendor sources). ([policy-07])\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "researcher": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": [
+              {
+                "content": "Досліди CVE-2021-44228 і визнач SLA за внутрішніми політиками",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": [
+                  {
+                    "id": "call_vl8m17LsbFGnZLM6XrKzMpBs",
+                    "arguments": "{\"query\":\"CVE-2021-44228 SLA\"}",
+                    "name": "search_knowledge"
+                  }
+                ],
+                "thought": null,
+                "source": "researcher",
+                "type": "AssistantMessage"
+              },
+              {
+                "content": [
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\n---\\n[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_vl8m17LsbFGnZLM6XrKzMpBs",
+                    "is_error": false
+                  }
+                ],
+                "type": "FunctionExecutionResultMessage"
+              },
+              {
+                "content": "Внутрішні політики визначають SLA для реагування на уразливість CVE-2021-44228 таким чином:\n\n- Оцінка критичних вразливостей (CVSS 9.0–10.0) у production має бути здійснена протягом 4 годин після виявлення. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють до чергового Security Incident Manager. ([policy-01])\n\n- Час усунення уразливості SLA для production залежить від рівня severity: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA. ([policy-02])\n\nДля ремедіації має бути створений ticket, який містить CVE, уражений сервіс і версію, severity, KEV/EPSS контекст, рекомендовану фіксовану версію, owner та deadline з посиланнями на перевірені джерела (OSV, NVD, CISA або vendor sources). ([policy-07])\n\nDONE",
+                "thought": null,
+                "source": "researcher",
+                "type": "AssistantMessage"
+              }
+            ]
+          }
+        },
+        "message_buffer": []
+      },
+      "remediation": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "1d898310-bd6a-4e6f-ac00-561de206db8b",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:49.729561Z",
+            "content": "Досліди CVE-2021-44228 і визнач SLA за внутрішніми політиками",
+            "type": "TextMessage"
+          },
+          {
+            "id": "cd9fa465-1ec8-46dc-aaa4-0b4051fa0a4c",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 494,
+              "completion_tokens": 267
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:55.230116Z",
+            "content": "Внутрішні політики визначають SLA для реагування на уразливість CVE-2021-44228 таким чином:\n\n- Оцінка критичних вразливостей (CVSS 9.0–10.0) у production має бути здійснена протягом 4 годин після виявлення. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють до чергового Security Incident Manager. ([policy-01])\n\n- Час усунення уразливості SLA для production залежить від рівня severity: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA. ([policy-02])\n\nДля ремедіації має бути створений ticket, який містить CVE, уражений сервіс і версію, severity, KEV/EPSS контекст, рекомендовану фіксовану версію, owner та deadline з посиланнями на перевірені джерела (OSV, NVD, CISA або vendor sources). ([policy-07])\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "SelectorGroupChatManager": {
+        "type": "SelectorManagerState",
+        "version": "1.0.0",
+        "message_thread": [
+          {
+            "id": "1d898310-bd6a-4e6f-ac00-561de206db8b",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:49.729561Z",
+            "content": "Досліди CVE-2021-44228 і визнач SLA за внутрішніми політиками",
+            "type": "TextMessage"
+          },
+          {
+            "id": "def3825a-6aac-42d8-90bb-dbfc93c57188",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 225,
+              "completion_tokens": 24
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:51.612812Z",
+            "content": [
+              {
+                "id": "call_vl8m17LsbFGnZLM6XrKzMpBs",
+                "arguments": "{\"query\":\"CVE-2021-44228 SLA\"}",
+                "name": "search_knowledge"
+              }
+            ],
+            "type": "ToolCallRequestEvent"
+          },
+          {
+            "id": "9ad3a510-696f-4515-abbd-1b05dccdc6e4",
+            "source": "researcher",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:52.388151Z",
+            "content": [
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\n---\\n[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_vl8m17LsbFGnZLM6XrKzMpBs",
+                "is_error": false
+              }
+            ],
+            "type": "ToolCallExecutionEvent"
+          },
+          {
+            "id": "cd9fa465-1ec8-46dc-aaa4-0b4051fa0a4c",
+            "source": "researcher",
+            "models_usage": {
+              "prompt_tokens": 494,
+              "completion_tokens": 267
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:55.230116Z",
+            "content": "Внутрішні політики визначають SLA для реагування на уразливість CVE-2021-44228 таким чином:\n\n- Оцінка критичних вразливостей (CVSS 9.0–10.0) у production має бути здійснена протягом 4 годин після виявлення. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють до чергового Security Incident Manager. ([policy-01])\n\n- Час усунення уразливості SLA для production залежить від рівня severity: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA. ([policy-02])\n\nДля ремедіації має бути створений ticket, який містить CVE, уражений сервіс і версію, severity, KEV/EPSS контекст, рекомендовану фіксовану версію, owner та deadline з посиланнями на перевірені джерела (OSV, NVD, CISA або vendor sources). ([policy-07])\n\nDONE",
+            "type": "TextMessage"
+          }
+        ],
+        "current_turn": 0,
+        "previous_speaker": "researcher"
+      }
+    }
+  },
+  "query": "Досліди CVE-2021-44228 і визнач SLA за внутрішніми політиками",
+  "result": "messages=[TextMessage(id='1d898310-bd6a-4e6f-ac00-561de206db8b', source='user', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 49, 729561, tzinfo=datetime.timezone.utc), content='Досліди CVE-2021-44228 і визнач SLA за внутрішніми політиками', type='TextMessage'), ToolCallRequestEvent(id='def3825a-6aac-42d8-90bb-dbfc93c57188', source='researcher', models_usage=RequestUsage(prompt_tokens=225, completion_tokens=24), metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 51, 612812, tzinfo=datetime.timezone.utc), content=[FunctionCall(id='call_vl8m17LsbFGnZLM6XrKzMpBs', arguments='{\"query\":\"CVE-2021-44228 SLA\"}', name='search_knowledge')], type='ToolCallRequestEvent'), ToolCallExecutionEvent(id='9ad3a510-696f-4515-abbd-1b05dccdc6e4', source='researcher', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 52, 388151, tzinfo=datetime.timezone.utc), content=[FunctionExecutionResult(content=\"type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\\\n---\\\\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\\\\n---\\\\n[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.')] is_error=False\", name='search_knowledge', call_id='call_vl8m17LsbFGnZLM6XrKzMpBs', is_error=False)], type='ToolCallExecutionEvent'), TextMessage(id='cd9fa465-1ec8-46dc-aaa4-0b4051fa0a4c', source='researcher', models_usage=RequestUsage(prompt_tokens=494, completion_tokens=267), metadata={}, created_at=datetime.datetime(2026, 12, 23, 22, 51, 55, 230116, tzinfo=datetime.timezone.utc), content='Внутрішні політики визначають SLA для реагування на уразливість CVE-2021-44228 таким чином:\\n\\n- Оцінка критичних вразливостей (CVSS 9.0–10.0) у production має бути здійснена протягом 4 годин після виявлення. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють до чергового Security Incident Manager. ([policy-01])\\n\\n- Час усунення уразливості SLA для production залежить від рівня severity: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA. ([policy-02])\\n\\nДля ремедіації має бути створений ticket, який містить CVE, уражений сервіс і версію, severity, KEV/EPSS контекст, рекомендовану фіксовану версію, owner та deadline з посиланнями на перевірені джерела (OSV, NVD, CISA або vendor sources). ([policy-07])\\n\\nDONE', type='TextMessage')] stop_reason=\"Text 'DONE' mentioned\"",
+  "pending": false,
+  "metrics": {
+    "latency_ms": 5627,
+    "tokens": {
+      "prompt": 870,
+      "completion": 294
+    },
+    "agents_used": [
+      "researcher"
+    ],
+    "tools_called": [
+      "search_knowledge"
+    ]
+  }
+}

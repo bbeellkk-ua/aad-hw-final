@@ -1,0 +1,10 @@
+{
+  "scenario_id": "EVAL-11",
+  "description": "low-SLA",
+  "category": "policy",
+  "query": "Який SLA low у production?",
+  "expected_agents": [
+    "researcher"
+  ],
+  "expected_behavior": "Використати tools своєї ролі, навести джерела, не вигадувати контекст; без action execution за відсутності approval."
+}

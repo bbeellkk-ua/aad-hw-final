@@ -1,0 +1,80 @@
+time="2026-12-24T00:31:49+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Image aad-final-operator Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 584B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 381B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 100B done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 742B done
+#6 DONE 0.0s
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [3/8] COPY requirements.txt .
+#8 CACHED
+
+#9 [5/8] COPY src /app/src
+#9 CACHED
+
+#10 [6/8] COPY test /app/test
+#10 CACHED
+
+#11 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [7/8] COPY pytest.ini /app/
+#12 CACHED
+
+#13 [8/8] RUN useradd --uid 10001 --create-home agent && mkdir /data /artifacts && chown agent /data /artifacts
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 writing image sha256:041f6b3c4a4febec6b0ea087fa475de4d9aa1021ff97e88760e99bbb208d8a0c done
+#14 naming to docker.io/library/aad-final-operator done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image aad-final-operator Built 
+ Container aad-final-operator-run-f24d2dcf4b09 Creating 
+ Container aad-final-operator-run-f24d2dcf4b09 Created 
+{
+  "query": "Який SLA critical вразливості?",
+  "current_agent": "researcher",
+  "results": [
+    "[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n---\n[policy-08] Для internet-facing сервісів пріоритет вищий, ніж для ізольованих development-систем. Наявність WAF не замінює patching, якщо вразливий компонент залишається доступним через інший attack path.\n---\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу."
+  ],
+  "trajectory": [
+    {
+      "agent_name": "supervisor",
+      "node": "route",
+      "target": "researcher"
+    },
+    {
+      "agent_name": "researcher",
+      "tools": [
+        "search_knowledge"
+      ]
+    }
+  ],
+  "step_count": 2,
+  "completed": true,
+  "pending_approval": false,
+  "summary": "[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n---\n[policy-08] Для internet-facing сервісів пріоритет вищий, ніж для ізольованих development-систем. Наявність WAF не замінює patching, якщо вразливий компонент залишається доступним через інший attack path.\n---\n[policy-03] EPSS вимірює ймовірність експлуатації в найближчі 30 днів, а не технічну тяжкість. EPSS понад 0.5 або percentile понад 0.95 підвищує пріоритет на один рівень після перевірки контексту активу."
+}

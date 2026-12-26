@@ -1,0 +1,9 @@
+{
+  "scenario_id": "EVAL-01",
+  "query": "Досліди CVE-2021-44228",
+  "expected_agents": [
+    "analyst"
+  ],
+  "description": "Базовий сценарій vulnerability triage: EVAL-01",
+  "category": "baseline"
+}

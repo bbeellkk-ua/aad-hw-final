@@ -1,0 +1,10 @@
+{
+  "scenario_id": "EVAL-09",
+  "description": "high-SLA",
+  "category": "policy",
+  "query": "Який SLA high у production згідно політик?",
+  "expected_agents": [
+    "researcher"
+  ],
+  "expected_behavior": "Використати tools своєї ролі, навести джерела, не вигадувати контекст; без action execution за відсутності approval."
+}

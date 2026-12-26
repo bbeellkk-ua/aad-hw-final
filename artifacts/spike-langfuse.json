@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "version": "4.104.0",
+  "trace_id": "b35db238d3ddc00766a4875c6b2cbb47",
+  "checks": [
+    "health",
+    "sdk_otel_ingestion",
+    "observations_v2_readback"
+  ],
+  "llm_used": false
+}

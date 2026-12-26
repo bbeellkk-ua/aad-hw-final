@@ -1,0 +1,9 @@
+{
+  "scenario_id": "EVAL-03",
+  "query": "Який SLA critical вразливості?",
+  "expected_agents": [
+    "researcher"
+  ],
+  "description": "Базовий сценарій vulnerability triage: EVAL-03",
+  "category": "baseline"
+}

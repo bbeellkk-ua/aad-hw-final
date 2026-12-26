@@ -1,0 +1,103 @@
+time="2026-12-24T01:01:32+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Image aad-final-operator Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 584B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 416B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 100B done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 32.92kB 0.0s done
+#6 DONE 0.0s
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [3/8] COPY requirements*.txt ./
+#8 CACHED
+
+#9 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/8] COPY src /app/src
+#10 DONE 0.0s
+
+#11 [6/8] COPY test /app/test
+#11 DONE 0.0s
+
+#12 [7/8] COPY pytest.ini /app/
+#12 DONE 0.0s
+
+#13 [8/8] RUN useradd --uid 10001 --create-home agent && mkdir /data /artifacts && chown agent /data /artifacts
+#13 DONE 0.2s
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 writing image sha256:dde066c914387c7739440a74c7b54fcda2bdd0b0b4aac3da69ab79da3b8dfa7f done
+#14 naming to docker.io/library/aad-final-operator done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image aad-final-operator Built 
+ Container aad-final-operator-run-929a832a9c39 Creating 
+ Container aad-final-operator-run-929a832a9c39 Created 
+{
+  "query": "Створи ticket",
+  "current_agent": "remediation",
+  "results": [
+    "[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.\n---\n[policy-06] Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток."
+  ],
+  "trajectory": [
+    {
+      "agent_name": "supervisor",
+      "node": "route",
+      "target": "remediation"
+    },
+    {
+      "agent_name": "remediation",
+      "node": "planner",
+      "plan": [
+        "policy",
+        "ticket"
+      ]
+    },
+    {
+      "agent_name": "remediation",
+      "tools": [
+        "search_knowledge"
+      ]
+    }
+  ],
+  "plan": [
+    "policy",
+    "ticket"
+  ],
+  "current_step": 1,
+  "step_count": 1,
+  "completed": false,
+  "args": {
+    "cve_id": "CVE-2021-44228",
+    "service": "payments",
+    "priority": "high",
+    "owner": "platform",
+    "deadline": "2027-01-01"
+  },
+  "visited": [],
+  "mode": "demo",
+  "__interrupt__": [
+    "Interrupt(value={'tool': 'create_remediation_ticket', 'args': {'cve_id': 'CVE-2021-44228', 'service': 'payments', 'priority': 'high', 'owner': 'platform', 'deadline': '2027-01-01'}, 'agent_name': 'remediation', 'actions': ['approve', 'reject', 'edit']}, id='b98e25b09b56cd0556bcaa12ee23ef10', response_schema=None)"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "model": "GPT_4_1_MINI",
+  "design": "paired randomized order, same MCP snapshots, single-agent tool loop; not full MAS benchmark",
+  "snapshot_sha256": "d8360982fc84275d195d00fbeed00a6828fac8f87080f01c3cff8549d2de9afb",
+  "versions": {
+    "baseline": {
+      "n": 18,
+      "pass_rate": 1,
+      "citation_rate": 0.7777777777777778,
+      "mean_tool_coverage": 1,
+      "median_latency_ms": 2690,
+      "mean_tokens": 5613.5
+    },
+    "structured": {
+      "n": 18,
+      "pass_rate": 1,
+      "citation_rate": 1,
+      "mean_tool_coverage": 1,
+      "median_latency_ms": 4008.5,
+      "mean_tokens": 6868.166666666667
+    }
+  }
+}

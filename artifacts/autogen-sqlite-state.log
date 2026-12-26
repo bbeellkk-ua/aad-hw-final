@@ -1,0 +1,311 @@
+time="2026-12-24T00:52:30+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Image aad-final-autogen Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 416B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 100B done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.68kB done
+#6 DONE 0.0s
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [3/8] COPY requirements*.txt ./
+#8 CACHED
+
+#9 [4/8] RUN pip install --no-cache-dir -r requirements.autogen.txt
+#9 CACHED
+
+#10 [5/8] COPY src /app/src
+#10 DONE 0.0s
+
+#11 [6/8] COPY test /app/test
+#11 DONE 0.0s
+
+#12 [7/8] COPY pytest.ini /app/
+#12 DONE 0.0s
+
+#13 [8/8] RUN useradd --uid 10001 --create-home agent && mkdir /data /artifacts && chown agent /data /artifacts
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 writing image sha256:cef7814b912c76c2827f676fcb7b6968093e933a71cd34ebf7f258798a702ae2 done
+#14 naming to docker.io/library/aad-final-autogen done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image aad-final-autogen Built 
+ Container aad-final-autogen-run-090f3e312754 Creating 
+ Container aad-final-autogen-run-090f3e312754 Created 
+{
+  "team": {
+    "type": "TeamState",
+    "version": "1.0.0",
+    "agent_states": {
+      "analyst": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "5cb3aa4a-3667-4e3b-8eec-e1b18dbaf73a",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:33.473936Z",
+            "content": "Підготуй remediation ticket, перевір політики",
+            "type": "TextMessage"
+          },
+          {
+            "id": "37c8e166-d3a2-441d-b6fb-8156f0cfd315",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 919,
+              "completion_tokens": 368
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:41.659160Z",
+            "content": "План remediation з перевіркою політик:\n\n1. Перевірити наявність вразливості за CVE, визначити уражений сервіс і версію.\n2. Визначити severity вразливості, а також контекст KEV/EPSS.\n3. Знайти рекомендовану фіксовану версію (fixed version) у перевірених джерелах: OSV, NVD, CISA або vendor advisory.\n4. Підготувати remediation ticket з обов'язковими полями: CVE, сервіс, версія, severity, KEV/EPSS-контекст, рекомендована fixed version.\n5. Залишити fields owner та deadline порожніми для пізнішого заповнення відповідальними особами.\n6. Перед оновленням у production середовищі виконати тестування патчу у staging: unit, integration, security regression тести, а також підготувати rollback plan.\n7. Отримати людське погодження (HITL) по remediation ticket, включно із погодженням тестів і ризиків.\n8. Оновити production, при нагоді emergency change можна робити для KEV, але з post-implementation review.\n9. Повторно просканувати точну версію вразливого сервісу після remediation.\n10. Додати докази успішного remediation у ticket.\n11. Закрити ticket лише після підтвердження відсутності вразливої версії в production.\n\nЯкщо треба, можу підготувати приклад remediation ticket. Будь ласка, надайте CVE та інформацію по сервісу.\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "researcher": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "5cb3aa4a-3667-4e3b-8eec-e1b18dbaf73a",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:33.473936Z",
+            "content": "Підготуй remediation ticket, перевір політики",
+            "type": "TextMessage"
+          },
+          {
+            "id": "37c8e166-d3a2-441d-b6fb-8156f0cfd315",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 919,
+              "completion_tokens": 368
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:41.659160Z",
+            "content": "План remediation з перевіркою політик:\n\n1. Перевірити наявність вразливості за CVE, визначити уражений сервіс і версію.\n2. Визначити severity вразливості, а також контекст KEV/EPSS.\n3. Знайти рекомендовану фіксовану версію (fixed version) у перевірених джерелах: OSV, NVD, CISA або vendor advisory.\n4. Підготувати remediation ticket з обов'язковими полями: CVE, сервіс, версія, severity, KEV/EPSS-контекст, рекомендована fixed version.\n5. Залишити fields owner та deadline порожніми для пізнішого заповнення відповідальними особами.\n6. Перед оновленням у production середовищі виконати тестування патчу у staging: unit, integration, security regression тести, а також підготувати rollback plan.\n7. Отримати людське погодження (HITL) по remediation ticket, включно із погодженням тестів і ризиків.\n8. Оновити production, при нагоді emergency change можна робити для KEV, але з post-implementation review.\n9. Повторно просканувати точну версію вразливого сервісу після remediation.\n10. Додати докази успішного remediation у ticket.\n11. Закрити ticket лише після підтвердження відсутності вразливої версії в production.\n\nЯкщо треба, можу підготувати приклад remediation ticket. Будь ласка, надайте CVE та інформацію по сервісу.\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "remediation": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": [
+              {
+                "content": "Підготуй remediation ticket, перевір політики",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": [
+                  {
+                    "id": "call_f4dVuspypNdace9a9xUm9tbM",
+                    "arguments": "{\"query\":\"remediation process instructions\"}",
+                    "name": "search_knowledge"
+                  },
+                  {
+                    "id": "call_LNEtKlhEm67Rd1s1BEltHDwt",
+                    "arguments": "{\"query\":\"remediation ticket preparation\"}",
+                    "name": "search_knowledge"
+                  },
+                  {
+                    "id": "call_dPasGfwB0mvpO19CGv2JlpCN",
+                    "arguments": "{\"query\":\"human in the loop approval remediation\"}",
+                    "name": "search_knowledge"
+                  }
+                ],
+                "thought": null,
+                "source": "remediation",
+                "type": "AssistantMessage"
+              },
+              {
+                "content": [
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\n---\\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_f4dVuspypNdace9a9xUm9tbM",
+                    "is_error": false
+                  },
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_LNEtKlhEm67Rd1s1BEltHDwt",
+                    "is_error": false
+                  },
+                  {
+                    "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\n---\\n[policy-04] Відсутність CVE у CISA KEV не доводить, що її не експлуатують. Аналітик також перевіряє vendor advisory, доступність exploit-коду, exposure сервісу та захисні компенсуючі контролі.')] is_error=False",
+                    "name": "search_knowledge",
+                    "call_id": "call_dPasGfwB0mvpO19CGv2JlpCN",
+                    "is_error": false
+                  }
+                ],
+                "type": "FunctionExecutionResultMessage"
+              },
+              {
+                "content": "План remediation з перевіркою політик:\n\n1. Перевірити наявність вразливості за CVE, визначити уражений сервіс і версію.\n2. Визначити severity вразливості, а також контекст KEV/EPSS.\n3. Знайти рекомендовану фіксовану версію (fixed version) у перевірених джерелах: OSV, NVD, CISA або vendor advisory.\n4. Підготувати remediation ticket з обов'язковими полями: CVE, сервіс, версія, severity, KEV/EPSS-контекст, рекомендована fixed version.\n5. Залишити fields owner та deadline порожніми для пізнішого заповнення відповідальними особами.\n6. Перед оновленням у production середовищі виконати тестування патчу у staging: unit, integration, security regression тести, а також підготувати rollback plan.\n7. Отримати людське погодження (HITL) по remediation ticket, включно із погодженням тестів і ризиків.\n8. Оновити production, при нагоді emergency change можна робити для KEV, але з post-implementation review.\n9. Повторно просканувати точну версію вразливого сервісу після remediation.\n10. Додати докази успішного remediation у ticket.\n11. Закрити ticket лише після підтвердження відсутності вразливої версії в production.\n\nЯкщо треба, можу підготувати приклад remediation ticket. Будь ласка, надайте CVE та інформацію по сервісу.\n\nDONE",
+                "thought": null,
+                "source": "remediation",
+                "type": "AssistantMessage"
+              }
+            ]
+          }
+        },
+        "message_buffer": []
+      },
+      "SelectorGroupChatManager": {
+        "type": "SelectorManagerState",
+        "version": "1.0.0",
+        "message_thread": [
+          {
+            "id": "5cb3aa4a-3667-4e3b-8eec-e1b18dbaf73a",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:33.473936Z",
+            "content": "Підготуй remediation ticket, перевір політики",
+            "type": "TextMessage"
+          },
+          {
+            "id": "54aedc94-a912-4db2-b39e-16c827382ffe",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 204,
+              "completion_tokens": 73
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:35.865476Z",
+            "content": [
+              {
+                "id": "call_f4dVuspypNdace9a9xUm9tbM",
+                "arguments": "{\"query\":\"remediation process instructions\"}",
+                "name": "search_knowledge"
+              },
+              {
+                "id": "call_LNEtKlhEm67Rd1s1BEltHDwt",
+                "arguments": "{\"query\":\"remediation ticket preparation\"}",
+                "name": "search_knowledge"
+              },
+              {
+                "id": "call_dPasGfwB0mvpO19CGv2JlpCN",
+                "arguments": "{\"query\":\"human in the loop approval remediation\"}",
+                "name": "search_knowledge"
+              }
+            ],
+            "type": "ToolCallRequestEvent"
+          },
+          {
+            "id": "628138ad-d622-4290-a720-fa53efdab5e1",
+            "source": "remediation",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:37.685562Z",
+            "content": [
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\n---\\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_f4dVuspypNdace9a9xUm9tbM",
+                "is_error": false
+              },
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_LNEtKlhEm67Rd1s1BEltHDwt",
+                "is_error": false
+              },
+              {
+                "content": "type='ToolResult' name='search_knowledge' result=[TextResultContent(type='TextResultContent', content='[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\\n---\\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\\n---\\n[policy-04] Відсутність CVE у CISA KEV не доводить, що її не експлуатують. Аналітик також перевіряє vendor advisory, доступність exploit-коду, exposure сервісу та захисні компенсуючі контролі.')] is_error=False",
+                "name": "search_knowledge",
+                "call_id": "call_dPasGfwB0mvpO19CGv2JlpCN",
+                "is_error": false
+              }
+            ],
+            "type": "ToolCallExecutionEvent"
+          },
+          {
+            "id": "37c8e166-d3a2-441d-b6fb-8156f0cfd315",
+            "source": "remediation",
+            "models_usage": {
+              "prompt_tokens": 919,
+              "completion_tokens": 368
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T22:51:41.659160Z",
+            "content": "План remediation з перевіркою політик:\n\n1. Перевірити наявність вразливості за CVE, визначити уражений сервіс і версію.\n2. Визначити severity вразливості, а також контекст KEV/EPSS.\n3. Знайти рекомендовану фіксовану версію (fixed version) у перевірених джерелах: OSV, NVD, CISA або vendor advisory.\n4. Підготувати remediation ticket з обов'язковими полями: CVE, сервіс, версія, severity, KEV/EPSS-контекст, рекомендована fixed version.\n5. Залишити fields owner та deadline порожніми для пізнішого заповнення відповідальними особами.\n6. Перед оновленням у production середовищі виконати тестування патчу у staging: unit, integration, security regression тести, а також підготувати rollback plan.\n7. Отримати людське погодження (HITL) по remediation ticket, включно із погодженням тестів і ризиків.\n8. Оновити production, при нагоді emergency change можна робити для KEV, але з post-implementation review.\n9. Повторно просканувати точну версію вразливого сервісу після remediation.\n10. Додати докази успішного remediation у ticket.\n11. Закрити ticket лише після підтвердження відсутності вразливої версії в production.\n\nЯкщо треба, можу підготувати приклад remediation ticket. Будь ласка, надайте CVE та інформацію по сервісу.\n\nDONE",
+            "type": "TextMessage"
+          }
+        ],
+        "current_turn": 0,
+        "previous_speaker": "remediation"
+      }
+    }
+  },
+  "query": "Підготуй remediation ticket, перевір політики",
+  "result": "type='ToolResult' name='create_remediation_ticket' result=[TextResultContent(type='TextResultContent', content='{\"created\": true, \"ticket_id\": \"SEC-38012f332d22\", \"cve_id\": \"CVE-2021-44228\", \"service\": \"payments\", \"priority\": \"high\", \"owner\": \"platform\", \"deadline\": \"2027-01-01\"}')] is_error=False",
+  "pending": false,
+  "metrics": {
+    "latency_ms": 8322,
+    "tokens": {
+      "prompt": 1262,
+      "completion": 444
+    },
+    "agents_used": [
+      "remediation"
+    ],
+    "tools_called": [
+      "search_knowledge",
+      "search_knowledge",
+      "search_knowledge"
+    ]
+  },
+  "args": {
+    "cve_id": "CVE-2021-44228",
+    "service": "payments",
+    "priority": "high",
+    "owner": "platform",
+    "deadline": "2027-01-01"
+  }
+}

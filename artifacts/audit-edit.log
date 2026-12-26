@@ -1,0 +1,58 @@
+time="2026-12-24T01:01:48+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container aad-final-operator-run-62e6d166f8d5 Creating 
+ Container aad-final-operator-run-62e6d166f8d5 Created 
+{
+  "query": "Створи ticket",
+  "current_agent": "remediation",
+  "results": [
+    "[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.\n---\n[policy-06] Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток.",
+    "{\"created\": true, \"ticket_id\": \"SEC-6aedc2ff0119\", \"cve_id\": \"CVE-2021-44228\", \"service\": \"payments\", \"priority\": \"critical\", \"owner\": \"platform\", \"deadline\": \"2027-01-01\"}"
+  ],
+  "trajectory": [
+    {
+      "agent_name": "supervisor",
+      "node": "route",
+      "target": "remediation"
+    },
+    {
+      "agent_name": "remediation",
+      "node": "planner",
+      "plan": [
+        "policy",
+        "ticket"
+      ]
+    },
+    {
+      "agent_name": "remediation",
+      "tools": [
+        "search_knowledge"
+      ]
+    },
+    {
+      "agent_name": "remediation",
+      "tools": [
+        "create_remediation_ticket"
+      ]
+    }
+  ],
+  "plan": [
+    "policy",
+    "ticket"
+  ],
+  "current_step": 1,
+  "step_count": 2,
+  "completed": true,
+  "pending_approval": "[SECRET_REDACTED]",
+  "args": {
+    "cve_id": "CVE-2021-44228",
+    "service": "payments",
+    "priority": "high",
+    "owner": "platform",
+    "deadline": "2027-01-01"
+  },
+  "summary": "[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.\n---\n[policy-06] Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток.\n{\"created\": true, \"ticket_id\": \"SEC-6aedc2ff0119\", \"cve_id\": \"CVE-2021-44228\", \"service\": \"payments\", \"priority\": \"critical\", \"owner\": \"platform\", \"deadline\": \"2027-01-01\"}",
+  "visited": [
+    "remediation"
+  ],
+  "mode": "demo"
+}

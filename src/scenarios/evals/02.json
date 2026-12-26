@@ -1,0 +1,9 @@
+{
+  "scenario_id": "EVAL-02",
+  "query": "Який EPSS та KEV CVE-2021-44228?",
+  "expected_agents": [
+    "analyst"
+  ],
+  "description": "Базовий сценарій vulnerability triage: EVAL-02",
+  "category": "baseline"
+}

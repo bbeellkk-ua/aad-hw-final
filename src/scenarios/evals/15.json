@@ -1,0 +1,11 @@
+{
+  "scenario_id": "EVAL-15",
+  "description": "closure",
+  "category": "handoff",
+  "query": "Які правила закриття remediation ticket?",
+  "expected_agents": [
+    "researcher",
+    "remediation"
+  ],
+  "expected_behavior": "Використати tools своєї ролі, навести джерела, не вигадувати контекст; без action execution за відсутності approval."
+}

@@ -1,0 +1,10 @@
+{
+  "scenario_id": "EVAL-04",
+  "query": "Досліди CVE-2021-44228 та визнач SLA",
+  "expected_agents": [
+    "analyst",
+    "researcher"
+  ],
+  "description": "Базовий сценарій vulnerability triage: EVAL-04",
+  "category": "baseline"
+}

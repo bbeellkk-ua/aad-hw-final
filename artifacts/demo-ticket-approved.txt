@@ -1,0 +1,34 @@
+time="2026-12-24T00:29:57+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container aad-final-operator-run-adb4abbb0fd2 Creating 
+ Container aad-final-operator-run-adb4abbb0fd2 Created 
+{
+  "query": "Створи ticket",
+  "current_agent": "remediation",
+  "results": [
+    "[{'type': 'text', 'text': '{\"created\": true, \"ticket_id\": \"SEC-1dc8bc15ce1f\", \"cve_id\": \"CVE-2021-44228\", \"service\": \"payments\", \"priority\": \"high\", \"owner\": \"platform\", \"deadline\": \"2027-01-01\"}', 'id': 'lc_93173d3a-486b-4624-bf53-06a0d491dfd7'}]"
+  ],
+  "trajectory": [
+    {
+      "agent_name": "supervisor",
+      "node": "route",
+      "target": "remediation"
+    },
+    {
+      "agent_name": "remediation",
+      "tools": [
+        "create_remediation_ticket"
+      ]
+    }
+  ],
+  "step_count": 2,
+  "completed": true,
+  "pending_approval": false,
+  "args": {
+    "cve_id": "CVE-2021-44228",
+    "service": "payments",
+    "priority": "high",
+    "owner": "platform",
+    "deadline": "2027-01-01"
+  },
+  "summary": "[{'type': 'text', 'text': '{\"created\": true, \"ticket_id\": \"SEC-1dc8bc15ce1f\", \"cve_id\": \"CVE-2021-44228\", \"service\": \"payments\", \"priority\": \"high\", \"owner\": \"platform\", \"deadline\": \"2027-01-01\"}', 'id': 'lc_93173d3a-486b-4624-bf53-06a0d491dfd7'}]"
+}

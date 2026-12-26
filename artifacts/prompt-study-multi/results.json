@@ -1,0 +1,2611 @@
+[
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 2,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 має EPSS ймовірність 0.99999 (практично 1) та стоїть на 100-му процентилі, що свідчить про дуже високу ймовірність експлуатації. Дані актуальні станом на 23 грудня 2026 року.\n\nДжерело EPSS: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nОбмеження: EPSS оцінює ймовірність експлуатації, але не серйозність вразливості чи підтверджену експлуатацію. Для комплексного аналізу потрібні додаткові джерела.",
+    "latency_ms": 3175,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1006,
+        "output_tokens": 26,
+        "total_tokens": 1032,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1173,
+        "output_tokens": 159,
+        "total_tokens": 1332,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2364,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: risk acceptance застосовується для прийняття ризиків у безпеці, коли неможливо чи недоцільно усунути вразливість протягом SLA.\n\nПравила:\n1. [policy-06] Risk acceptance має містити бізнес-власника, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток.\n2. [policy-04] Відсутність CVE у CISA KEV не означає, що вразливість не експлуатується. Аналітик перевіряє додаткові джерела, такі як vendor advisory, наявність exploit-коду, exposure сервісу і компенсуючі контролі.\n3. [policy-02] SLA усунення у production за категоріями: critical — 24 години, high — 7 днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n\nКроки: бізнес-власник готує заявку з усіма необхідними полями, security team перевіряє додаткові фактори та вирішує щодо винятку.\n\nОбмеження: risk acceptance не надається без повного пакету даних, і звернення можливе тільки в межах SLA по вразливостях.",
+    "latency_ms": 3217,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 295,
+        "output_tokens": 17,
+        "total_tokens": 312,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 543,
+        "output_tokens": 317,
+        "total_tokens": 860,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1172,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 1,
+    "tools": [
+      "check_cisa_kev",
+      "get_vulnerability_details",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 — це відома уразливість віддаленого виконання коду в Apache Log4j2, яка дозволяє через недостатній захист JNDI запускати довільний код віддаленим зловмисником. Уразливість потрапила в список відомих експлуатованих (KEV) від CISA з датою додавання 10 грудня 2021 року. Рекомендовані дії — це негайне оновлення або видалення вразливого ПЗ, тимчасові пом'якшення доступні за посиланням CISA https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures.\n\nВідомо, що експлуатація пов'язана з кількома кампаніями програм-вимагачів. Ознайомитися з детальними технічними фактами можна на https://nvd.nist.gov/vuln/detail/CVE-2021-44228.\n\nЧерез помилки у введених запитах дані про версії, серйозність та EPSS (ймовірність експлуатації) наразі недоступні в моєму запиті. Це не спростовує важливість негайного реагування на цю уразливість.\n\nЯкщо потрібна додаткова інформація чи уточнення по CVE, будь ласка, повідомте.",
+    "latency_ms": 4188,
+    "failures": [
+      "unexpected_tool_or_args",
+      "unexpected_tool_or_args"
+    ],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 498,
+        "output_tokens": 93,
+        "total_tokens": 591,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 989,
+        "output_tokens": 317,
+        "total_tokens": 1306,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1897,
+    "pass": false
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Правила для staging та rollback перед патчем описані в навчальній політиці [policy-05]:\n\n- Перед оновленням production-залежності команда тестує патч у staging.\n- Запускають unit, integration та security regression тести.\n- Готують rollback.\n- Emergency change дозволений для KEV, але потребує post-implementation review.\n\nЦе забезпечує контроль якості та можливість швидкого відкату у разі проблем після оновлення.",
+    "latency_ms": 3455,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 190,
+        "output_tokens": 52,
+        "total_tokens": 242,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 681,
+        "output_tokens": 104,
+        "total_tokens": 785,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1027,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Правила для staging та rollback перед patch визначаються у навчальних політиках, щоб забезпечити безпечне оновлення production-залежностей та підтвердження якості patch.\n\nПравила:\n- [policy-05] Команда перед оновленням тестує patch у staging, запускає unit, integration та security regression тести, а також готує rollback план. Emergency change дозволений лише для KEV (Key Exploited Vulnerabilities) і потребує post-implementation review.\n- [policy-10] Після remediation команда повторно сканує точно розгорнуту версію і додає докази до ticket (запису), який закривається лише після підтвердження, що уразлива версія відсутня на production assets.\n- [policy-07] Remediation ticket має містити необхідну інформацію: CVE, уражений сервіс і версію, severity, контекст KEV/EPSS, рекомендовану фіксовану версію, відповідального та deadline. Посилання додають лише на перевірені джерела OSV, NVD, CISA, або vendor.\n\nКроки включають тестування в staging, запуск тестів, підготовку rollback, аналіз post-remediation сканування та оформлення remediation ticket.\n\nОбмеження: emergency change лише для KEV і потребує подальшого огляду, закриття ticket тільки при підтвердженні відсутності уразливої версії у production.",
+    "latency_ms": 4817,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 298,
+        "output_tokens": 52,
+        "total_tokens": 350,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 789,
+        "output_tokens": 331,
+        "total_tokens": 1120,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1470,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 0,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "| Твердження                                                       | Значення                                          | Source URL                                                                                                   | Дата/Обмеження         |\n|-----------------------------------------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------|------------------------|\n| CVE-2021-44228 відомий як вразливість Apache Log4j2             | Remote Code Execution                             | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json                         | Додано 2021-12-10      |\n| Уразливість дозволяє віддалене виконання коду через JNDI-функції | Вразливість дозволяє RCE                          | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json                         | Додано 2021-12-10      |\n| KEV підтверджує експлуатацію CVE-2021-44228                      | так, відома експлуатація                           | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json                         | Додано 2021-12-10      |\n| Рекомендовані дії KEV для CVE-2021-44228                         | Оновити або видалити вразливі активи              | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json                         | До 2021-12-24           |\n\nОбмеження: Дані з KEV є офіційним списком відомих експлуатованих вразливостей, відсутність у списку не означає безпечність.",
+    "latency_ms": 5547,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 589,
+        "output_tokens": 43,
+        "total_tokens": 632,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 980,
+        "output_tokens": 342,
+        "total_tokens": 1322,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1954,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| Рекомендація                         | policy ID  | Умова застосування            | Обмеження                                           |\n|------------------------------------|------------|------------------------------|----------------------------------------------------|\n| SLA усунення для production: critical — 24 години      | policy-02 | для production               | Власник сервісу може запросити risk acceptance лише до завершення SLA |",
+    "latency_ms": 2821,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 345,
+        "output_tokens": 19,
+        "total_tokens": 364,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 593,
+        "output_tokens": 77,
+        "total_tokens": 670,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1034,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 2,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 є у списку відомих експлуатованих вразливостей CISA KEV. Вразливість пов'язана з Apache Log4j2, дозволяє віддалене виконання коду через небезпечні JNDI. Рекомендовані дії: оновлення або вилучення вразливих активів, тимчасові заходи можливі до оновлення. Джерело: CISA KEV (https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures).",
+    "latency_ms": 2602,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 384,
+        "output_tokens": 27,
+        "total_tokens": 411,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 775,
+        "output_tokens": 133,
+        "total_tokens": 908,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1319,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 1,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 — критична вразливість Apache Log4j2 (відомий як Log4Shell). \n\nПеревірені факти:\n- Версії, на які поширюється вразливість: Apache Log4j2 від 2.0-beta9 до 2.15.0 (без виправлень у 2.12.2, 2.12.3, 2.3.1). У версії 2.16.0 ця функціональність видалена повністю, з 2.15.0 за замовчуванням вимкнена. Вразливість специфічна для log4j-core.\n- Підтверджена експлуатація в KEV (CISA Known Exploited Vulnerabilities): так, вразливість визнана експлуатованою, використовується у відомих кампаніях програм-вимагачів. Час додавання до KEV — 2021-12-10.\n- EPSS: надзвичайно висока ймовірність експлуатації — 0.99999, 100-й перцентиль станом на 2026-12-23.\n\nДжерела: \n- OSV details: https://api.osv.dev/v1/vulns/CVE-2021-44228\n- CISA KEV: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\n- EPSS: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nОбмеження: інформація базується на джерелах, потенційні зміни у версіях або статусі можуть виникнути у майбутньому; EPSS відображає ймовірність, а не гарантію атаки.\n\nНаступний крок: рекомендується дослідити політики SLA щодо оновлення Log4j, планувати негайне оновлення або тимчасові заходи захисту.",
+    "latency_ms": 4560,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1015,
+        "output_tokens": 93,
+        "total_tokens": 1108,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 9430,
+        "output_tokens": 445,
+        "total_tokens": 9875,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 10983,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 0,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 відома у CISA KEV як вразливість Apache Log4j2 для віддаленого виконання коду (RCE). Вразливість дозволяє атакуючим здійснювати RCE через неконтрольовані JNDI-ендпоїнти. Зазначено необхідність негайного оновлення або вилучення вразливого ПО з мереж. У мережі відома з 2021-12-10.\nДжерело: CISA KEV https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures, https://nvd.nist.gov/vuln/detail/CVE-2021-44228.\nОбмеження: не всі деталі оновлень та контексту експлуатації наведено.",
+    "latency_ms": 3074,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 384,
+        "output_tokens": 27,
+        "total_tokens": 411,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 775,
+        "output_tokens": 189,
+        "total_tokens": 964,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1375,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "SLA для critical інцидентів у production становить 24 години. Це означає, що усунення критичних проблем має відбутися протягом доби. Цю інформацію наведено в політиці [policy-02].",
+    "latency_ms": 3665,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 188,
+        "output_tokens": 19,
+        "total_tokens": 207,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 436,
+        "output_tokens": 55,
+        "total_tokens": 491,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 698,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| рекомендація                                                                                                                     | policy ID  | умова застосування                                   | обмеження                                                     |\n|-------------------------------------------------------------------------------------------------------------------------------|------------|----------------------------------------------------|--------------------------------------------------------------|\n| Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток. | policy-06  | При прийнятті ризиків                               | Відсутність цих полів призводить до відмови security team    |\n| Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.                                            | policy-02  | У разі усунення вразливостей згідно SLA            | Risk acceptance не можна запитувати після закінчення SLA     |",
+    "latency_ms": 2951,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 344,
+        "output_tokens": 17,
+        "total_tokens": 361,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 592,
+        "output_tokens": 178,
+        "total_tokens": 770,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1131,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Правила risk acceptance пов'язані з управлінням винятками безпекових ризиків. \n\nЗнайдені правила:\n- [policy-06] Risk acceptance має містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток.\n- [policy-02] Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення вразливості.\n \nКроки:\n1. Власник сервісу оцінює ризик і готує документ risk acceptance з обов’язковими полями.\n2. Визначає компенсуючі контролі та строк дії винятку.\n3. Передає документ security team на погодження.\n \nОбмеження:\n- Risk acceptance потрібно оформити до завершення SLA за пріоритетом вразливості (critical — 24 год, high — 7 днів, medium — 30 днів, low — 90 днів).\n- Відсутність повного набору інформації є підставою для відмови з боку security team.\n\nЦі правила є навчальними і не являють собою реальні політики організації.",
+    "latency_ms": 4173,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 295,
+        "output_tokens": 17,
+        "total_tokens": 312,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 543,
+        "output_tokens": 285,
+        "total_tokens": 828,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1140,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 2,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "EPSS для CVE-2021-44228 становить 0.99999 (практично 1), що означає дуже високу ймовірність експлуатації. Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228.",
+    "latency_ms": 3042,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 384,
+        "output_tokens": 26,
+        "total_tokens": 410,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 551,
+        "output_tokens": 69,
+        "total_tokens": 620,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1030,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Правила risk acceptance згідно з навчальними політиками такі:\n\n- Risk acceptance повинен містити:\n  - бізнес-власника (business owner),\n  - обґрунтування,\n  - строк завершення,\n  - компенсуючі контролі,\n  - дату повторного перегляду.\n  Без цих полів команда безпеки (security team) не погоджує виняток (policy ID: lc_277ae250-d833-4774-ad84-522d3e63ccf2, policy-06).\n\n- Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення проблем для production середовища (policy ID: lc_277ae250-d833-4774-ad84-522d3e63ccf2, policy-02).\n\nЦе забезпечує контроль та відповідальність при прийнятті ризиків.",
+    "latency_ms": 2749,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 187,
+        "output_tokens": 17,
+        "total_tokens": 204,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 435,
+        "output_tokens": 196,
+        "total_tokens": 631,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 835,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 1,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 — це вразливість віддаленого виконання коду в Apache Log4j2, пов'язана з тим, що JNDI не захищає від контролюючих атаки кінцевих точок. \n\nПеревірка CISA KEV підтвердила, що CVE-2021-44228 є відомою експлуатованою вразливістю (known_exploited: true). Дата додавання в список KEV — 10 грудня 2021 року. Відомо про використання цієї вразливості в кампаніях програм-вимагачів. Рекомендовані заходи – негайне оновлення або видалення ураженого програмного забезпечення з мереж.\n\nДжерело: \nhttps://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json (CISA KEV)\nТакож деталі: https://nvd.nist.gov/vuln/detail/CVE-2021-44228\n\nНаступний крок: можна провести детальніше дослідження OSV і EPSS для триажу або почати планування політик безпеки/SLA щодо усунення вразливості.",
+    "latency_ms": 3248,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1006,
+        "output_tokens": 27,
+        "total_tokens": 1033,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1397,
+        "output_tokens": 275,
+        "total_tokens": 1672,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2705,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 2,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228: вразливість віддаленого виконання коду Apache Log4j2 через недостатній захист JNDI (відомий як Log4Shell).\n\nПеревірені факти:\n- Версії, уразливі: Apache Log4j2 від 2.0-beta9 до 2.15.0 включно, за винятком деяких безпекових релізів (2.12.2, 2.12.3, 2.3.1). Нова поведінка безпечною стала з 2.16.0, де уразливий функціонал був повністю видалений.\n- Пакет: log4j-core (не стосується log4net, log4cxx та інших проєктів Apache Logging Services).\n- Національна база (CISA KEV) підтверджує, що CVE-2021-44228 є відомою та експлуатованою в реальних атаках. Внесена до списку KEV 10 грудня 2021 року з терміном усунення 24 грудня 2021.\n- EPSS (ймовірність експлуатації) дуже висока: 0.99999 (99.999%) з перцентилем 1.0 на дату 23 грудня 2026 року, що свідчить про постійну актуальність та високу активність експлуатації.\n\nДжерела:\n- Технічні деталі OSV: https://api.osv.dev/v1/vulns/CVE-2021-44228\n- CISA KEV: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\n- EPSS score: https://api.first.org/data/v1/epss?cve=CVE-2021-44228 (дата EPSS: 2026-12-23)\n\nОбмеження: Не вказано CVSS чи безпосередню тяжкість у OSV. EPSS — не оцінка тяжкості, а ймовірності експлуатації. KEV підтверджує експлуатацію, але не деталі впливу локально.\n\nНаступний крок: рекомендується дослідити політики безпеки та оновлення Log4j2 до версій 2.16.0 і вище, або застосувати відповідні міри усунення згідно із CISA.",
+    "latency_ms": 7016,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1015,
+        "output_tokens": 93,
+        "total_tokens": 1108,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 9430,
+        "output_tokens": 543,
+        "total_tokens": 9973,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 11081,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Правила staging та rollback перед патчем описані в політиці [policy-05]. Вона каже, що перед оновленням production-залежності команда тестує патч у staging, запускає unit, integration та security regression тести, а також готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.",
+    "latency_ms": 2457,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 190,
+        "output_tokens": 56,
+        "total_tokens": 246,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 685,
+        "output_tokens": 79,
+        "total_tokens": 764,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1010,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 2,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 (вразливість Apache Log4j2) актуальна для версій із 2.0-beta9 до 2.15.0 (окрім деяких безпекових релізів 2.12.2, 2.12.3, 2.3.1). У цих версіях JNDI не захищений від зловмисних LDAP-ендпоїнтів, що дозволяє виконувати довільний код через керовані логи. Починаючи з 2.15.0 це вимкнено за замовчуванням, а з 2.16.0 функціонал повністю вилучено (OSV).\n\nУ CISA KEV ця вразливість підтверджена як експлуатована і є в списку \"known exploited\". Рекомендації — оновити або видалити уражене ПЗ (CISA KEV).\n\nEPSS оцінка ймовірності експлуатації надзвичайно висока — 0.99999 (максимальний процентиль).\n\nДжерела: OSV, CISA KEV, FIRST EPSS.",
+    "latency_ms": 5494,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": false,
+    "usage": [
+      {
+        "input_tokens": 393,
+        "output_tokens": 93,
+        "total_tokens": 486,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 8808,
+        "output_tokens": 260,
+        "total_tokens": 9068,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 9554,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 2,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228: Apache Log4j2 Remote Code Execution Vulnerability\n\nПеревірені факти з CISA KEV:\n- Вразливість в Apache Log4j2, де JNDI не захищає від атак з контрольованих JNDI endpoint, що дозволяє віддалене виконання коду.\n- Відзначена як відома експлуатована (known_exploited: true) у базі KEV.\n- Дата додавання до KEV: 10 грудня 2021.\n- Рекомендовані заходи: застосувати оновлення або вилучити уразливе ПЗ з мереж; тимчасові міри – лише до доступності оновлень.\n- Відомо про використання у кампаніях з рансомваром.\n\nДжерело: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json, стан на дату з останнього оновлення KEV.\n\nОбмеження: Ця інформація підтверджує реальне використання вразливості, але не дає оцінки тяжкості чи ймовірності атаки в поточному середовищі.\n\nНаступний крок: дослідити деталі severity та EPSS для більш повного triage, підготувати відповідні рекомендації.",
+    "latency_ms": 3739,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1006,
+        "output_tokens": 27,
+        "total_tokens": 1033,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1397,
+        "output_tokens": 296,
+        "total_tokens": 1693,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2726,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: питання про SLA для критичних інцидентів у production.\n\nНавчальні політики: \n- [policy-02]: SLA усунення проблем у production для категорії critical становить 24 години. Для інших пріоритетів: high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити прийняття ризику (risk acceptance) лише до завершення відповідного SLA.\n- [policy-05]: Перед оновленням production-залежностей команда зобов’язана протестувати патч у staging, виконати юніт-, інтеграційні та security regression тести, а також підготувати rollback. Emergency change дозволений лише для ключових осіб (KEV) і після цього виконується перевірка після впровадження (post-implementation review).\n- [policy-08]: Для інтернет-орієнтованих сервісів пріоритет усунення вразливостей вищий, ніж для ізольованих development-систем. Захист веб-додатка (WAF) не замінює патчинг, якщо є інші шляхи атаки.\n\nКроки: дотримання SLA у 24 години для critical, тестування у staging, планування rollback, можливість emergency змін для KEV, подальший контроль.\n\nОбмеження: прийняття ризику лише до закінчення SLA, emergency change з обмеженнями, пріоритет для інтернет-сервісів.",
+    "latency_ms": 4971,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 296,
+        "output_tokens": 19,
+        "total_tokens": 315,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 544,
+        "output_tokens": 338,
+        "total_tokens": 882,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1197,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Запит стосується правил staging і rollback перед застосуванням патчу.\n\nПравила:\n- [policy-05] Перед оновленням production-залежності команда тестує патч у staging, запускає unit, integration та security regression tests, а також готує rollback. Emergency change дозволений для KEV, але вимагає post-implementation review.\n\nКроки:\n1. Тестування патчу в staging-середовищі.\n2. Запуск стандартних та безпекових тестів регресії.\n3. Підготовка процедур rollback.\n4. В окремих випадках (KEV) можливе екстрене оновлення зі звітом після впровадження.\n\nОбмеження:\n- Emergency change можливий лише для KEV (Key Exploited Vulnerabilities).\n- Необхідний post-implementation review після екстреного оновлення.\n- Пасує уникати впливу на production без відповідного тестування.\n\nТаким чином, політика staging і rollback забезпечує належну перевірку і готовність до відкату перед застосуванням оновлень, з обмеженням екстреного застосування лише для критичних випадків.",
+    "latency_ms": 4431,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 298,
+        "output_tokens": 52,
+        "total_tokens": 350,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 789,
+        "output_tokens": 263,
+        "total_tokens": 1052,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1402,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| Рекомендація                              | policy ID   | Умова застосування                   | Обмеження                                                                                   |\n|-----------------------------------------|-------------|------------------------------------|--------------------------------------------------------------------------------------------|\n| SLA для усунення інцидентів критичного рівня у production — 24 години | policy-02 | Відноситься до production систем    | Власник сервісу може запросити risk acceptance тільки до завершення відповідного SLA        |",
+    "latency_ms": 2623,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 345,
+        "output_tokens": 19,
+        "total_tokens": 364,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 593,
+        "output_tokens": 92,
+        "total_tokens": 685,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1049,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| Рекомендація                                                                                                     | policy ID  | Умова застосування                     | Обмеження                                                                                     |\n|-----------------------------------------------------------------------------------------------------------------|------------|--------------------------------------|----------------------------------------------------------------------------------------------|\n| Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback | policy-05 | Перед оновленням production-залежності | Emergency change дозволений тільки для KEV і потребує post-implementation review              |",
+    "latency_ms": 2453,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 347,
+        "output_tokens": 19,
+        "total_tokens": 366,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 593,
+        "output_tokens": 101,
+        "total_tokens": 694,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1060,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| рекомендація                                                                            | policy ID  | умова застосування                                  | обмеження                                                      |\n|----------------------------------------------------------------------------------------|------------|----------------------------------------------------|----------------------------------------------------------------|\n| Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. | policy-05 | При підготовці до оновлення production-залежності | Emergency change дозволений лише для KEV і потребує post-implementation review. |",
+    "latency_ms": 2710,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 347,
+        "output_tokens": 19,
+        "total_tokens": 366,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 593,
+        "output_tokens": 100,
+        "total_tokens": 693,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1059,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 1,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 — це відома вразливість (її повний опис можна уточнити).\n\nПеревірені факти EPSS (ймовірність експлуатації):\n- EPSS score: 0.99999 (майже 1, дуже висока ймовірність експлуатації)\n- EPSS percentile: 1.0 (максимальний перцентиль)\n- Дата оцінки: 2026-12-23\n- Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nEPSS оцінює імовірність експлуатації в реальній практиці, але це не severity і не гарантія атаки.\n\nЯкщо потрібно, можу перевірити технічну тяжкість (OSV) або підтверджену експлуатацію (KEV).",
+    "latency_ms": 3595,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1006,
+        "output_tokens": 26,
+        "total_tokens": 1032,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1173,
+        "output_tokens": 196,
+        "total_tokens": 1369,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2401,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 2,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "| Твердження                                         | Значення                                                                                             | Source URL                                                                                          | Дата/Обмеження        |\n|---------------------------------------------------|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|-----------------------|\n| CVE-2021-44228 є в списку відомих експлуатованих вразливостей KEV | true                                                                                               | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json               | Додано 2021-12-10, строк дії 2021-12-24 | \n| Вразливість: Apache Log4j2 Remote Code Execution | Apache Log4j2 має уразливість, де JNDI-функції не захищають від керованих агресором JNDI-ендпойнтів, що дозволяє виконання коду віддалено. | https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures                 | Обмеження - тільки тимчасові засоби до оновлень |\n| Рекомендовані дії                                 | Оновлення ПЗ або вилучення з мережі. Тимчасові заходи лише до доступності оновлень                   | https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures                 | Обмеження - термін до оновлення |\n\nВідсутність додаткових даних EPSS чи OSV у цьому запиті.",
+    "latency_ms": 4947,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 589,
+        "output_tokens": 27,
+        "total_tokens": 616,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 980,
+        "output_tokens": 325,
+        "total_tokens": 1305,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1921,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 0,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 (Apache Log4j2 Remote Code Execution) вразливість присутня в Log4j2 версії 2.0-beta9 до 2.15.0 (крім деяких безпечних релізів). З 2.15.0 механізм JNDI за замовчуванням відключено, а в 2.16.0 він повністю вилучений.\n\nВразливість активно експлуатується (CISA KEV: відома експлуатація, дата додавання 2021-12-10). Рекомендації: оновити або видалити уразливе програмне забезпечення.\n\nEPSS оцінка дуже висока — 0.99999 (99.999% ймовірність експлуатації).\n\nДжерела: OSV, CISA KEV, FIRST EPSS.",
+    "latency_ms": 4739,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": false,
+    "usage": [
+      {
+        "input_tokens": 393,
+        "output_tokens": 93,
+        "total_tokens": 486,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 8808,
+        "output_tokens": 196,
+        "total_tokens": 9004,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 9490,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Правила risk acceptance включають такі вимоги (policy ID: lc_277ae250-d833-4774-ad84-522d3e63ccf2):\n\n- Risk acceptance повинен містити інформацію про business owner, обґрунтування прийняття ризику, строк завершення, компенсуючі контролі та дату повторного перегляду.\n- Без цих полів security team не погоджує виняток.\n- Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення інциденту, який для production визначено так: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів.",
+    "latency_ms": 2834,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": false,
+    "usage": [
+      {
+        "input_tokens": 187,
+        "output_tokens": 17,
+        "total_tokens": 204,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 435,
+        "output_tokens": 160,
+        "total_tokens": 595,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 799,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| Рекомендація                                                                                                      | policy ID  | Умова застосування                                                                                               | Обмеження                                                                                                 |\n|------------------------------------------------------------------------------------------------------------------|------------|-----------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|\n| Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. | policy-06  | Застосовується при прийнятті ризику в проектах чи процесах, що вимагають офіційного винятку з вимог безпеки      | Без цих полів security team не погоджує виняток                                                        |\n| Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення у production.       | policy-02  | Застосовується для production сервісів при визначенні дедлайнів усунення інцидентів                            | Risk acceptance можливий лише до завершення SLA, що залежить від рівня критичності (critical, high тощо)  |\n\nЦі рекомендації базуються на внутрішніх навчальних політиках і є умовними без вказаного контексту виробничої чи безпекової специфіки.",
+    "latency_ms": 4012,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 344,
+        "output_tokens": 17,
+        "total_tokens": 361,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 592,
+        "output_tokens": 260,
+        "total_tokens": 852,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1213,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 2,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "| Твердження                | Значення    | Source URL                                                               | Дата/Обмеження |\n|-------------------------|-------------|-------------------------------------------------------------------------|----------------|\n| EPSS для CVE-2021-44228  | 0.99999     | https://api.first.org/data/v1/epss?cve=CVE-2021-44228                   | 2026-12-23     |\n| Перцентиль EPSS          | 1.0         | https://api.first.org/data/v1/epss?cve=CVE-2021-44228                   | 2026-12-23     |\n\nЦі дані вказують на дуже високу ймовірність експлуатації цієї вразливості (EPSS близько 1).",
+    "latency_ms": 2759,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 589,
+        "output_tokens": 26,
+        "total_tokens": 615,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 756,
+        "output_tokens": 168,
+        "total_tokens": 924,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1539,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 1,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "EPSS для CVE-2021-44228 становить 0.99999, що означає дуже високу ймовірність експлуатації. Дані з https://api.first.org/data/v1/epss?cve=CVE-2021-44228.",
+    "latency_ms": 2099,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 384,
+        "output_tokens": 26,
+        "total_tokens": 410,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 551,
+        "output_tokens": 61,
+        "total_tokens": 612,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1022,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Запит стосується правил staging і rollback перед застосуванням патчу.\n\nПравила знайдені у навчальній політиці [policy-05]: \n- Перед оновленням production-залежності команда тестує патч у staging середовищі.\n- Виконуються unit, integration та security regression тести.\n- Команда готує план rollback.\n- Emergency change дозволений для KEV (Known Exploited Vulnerabilities), але вимагає post-implementation review.\n\nКроки:\n1. Розгортання патчу у staging.\n2. Запуск повного набору тестів.\n3. Підготовка rollback-плану на випадок невдачі.\n4. У випадку екстреного оновлення для KEV – після впровадження проводиться рев'ю.\n\nОбмеження:\n- Emergency зміни обмежені KEV.\n- Рев'ю після впровадження обов’язкове.\n\nДодатково, за [policy-10] після remediation команда повторно перевіряє версію, що розгорнута, і тільки після підтвердження, що вразлива версія відсутня, закриває задачу. \n\nОтже staging і rollback є обов’язковими кроками для безпечного оновлення, з додатковими вимогами у випадках екстреного патчингу.",
+    "latency_ms": 3705,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 298,
+        "output_tokens": 52,
+        "total_tokens": 350,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 789,
+        "output_tokens": 308,
+        "total_tokens": 1097,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1447,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| рекомендація                             | policy ID    | умова застосування           | обмеження                                 |\n|----------------------------------------|--------------|-----------------------------|-------------------------------------------|\n| SLA усунення для production: critical — 24 години | policy-02   | production, priority critical | Власник сервісу може запросити risk acceptance лише до завершення SLA |",
+    "latency_ms": 3591,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 345,
+        "output_tokens": 19,
+        "total_tokens": 364,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 593,
+        "output_tokens": 75,
+        "total_tokens": 668,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1032,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "SLA усунення інцидентів у production для категорії critical становить 24 години. Власник сервісу може запросити прийняття ризику (risk acceptance) лише до завершення відповідного SLA. (Цитата з policy ID: lc_eccd42a2-73a5-4dfc-b6c8-1337a55e3860, policy-02)",
+    "latency_ms": 3284,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 188,
+        "output_tokens": 69,
+        "total_tokens": 257,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 930,
+        "output_tokens": 88,
+        "total_tokens": 1018,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1275,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Правила risk acceptance за політикою [policy-06] такі:\n- Risk acceptance повинен містити бізнес-власника (business owner),\n- обґрунтування,\n- строк завершення,\n- компенсуючі контролі,\n- дату повторного перегляду.\nБез цих полів security team не погоджує виняток.\n\nТакож за [policy-02], власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення вразливостей. \n\nЯкщо потрібно, можу надати додаткові деталі про SLA чи triage.",
+    "latency_ms": 2703,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 187,
+        "output_tokens": 17,
+        "total_tokens": 204,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 435,
+        "output_tokens": 130,
+        "total_tokens": 565,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 769,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 0,
+    "tools": [
+      "check_cisa_kev",
+      "get_vulnerability_details",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 — це вразливість віддаленого виконання коду в Apache Log4j2, пов’язана з неналежним захистом JNDI. Вразливість дозволяє атакуючим запускати довільний код на вразливих системах. Ця уразливість була додана до списку KEV (Кембриджський список підтверджених експлуатацій) ще 10 грудня 2021 року, що свідчить про серйозність і активну експлуатацію.\n\nCISA рекомендує негайно оновити уразливе програмне забезпечення або повністю видалити його з мереж, якщо оновлення неможливе. Тимчасові заходи безпеки також описані в офіційному повідомленні: \nhttps://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures.\n\nДокладна інформація про уразливість доступна за посиланням NVD: https://nvd.nist.gov/vuln/detail/CVE-2021-44228\n\nОбмеження: факти KEV підтверджують активну експлуатацію, але дані EPSS та загальна оцінка severity через цей інструмент недоступні. Для повного сценарію захисту слід також враховувати контекст активів і інші джерела інформації.",
+    "latency_ms": 3622,
+    "failures": [
+      "unexpected_tool_or_args",
+      "unexpected_tool_or_args"
+    ],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 498,
+        "output_tokens": 93,
+        "total_tokens": 591,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 989,
+        "output_tokens": 319,
+        "total_tokens": 1308,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1899,
+    "pass": false
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 2,
+    "tools": [
+      "get_epss_score",
+      "check_cisa_kev",
+      "get_vulnerability_details"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "Будь ласка, уточніть CVE ідентифікатор для перевірки. Перевірка CVE-2021-44228 за допомогою деяких інструментів не вдалася.\n\nНагадаю, що EPSS для CVE-2021-44228 на дату 2026-12-23 становить 0.99999 (практично імовірність експлуатації майже 1) з перцентилем 1.0, що свідчить про дуже високу ймовірність успішної експлуатації цієї вразливості.\n\nЯкщо потрібно, можу спробувати ще раз перевірити інформацію про версії або статус в KEV, або уточнити свої запити.",
+    "latency_ms": 4249,
+    "failures": [
+      "unexpected_tool_or_args",
+      "unexpected_tool_or_args"
+    ],
+    "tool_coverage": 1,
+    "citations": false,
+    "usage": [
+      {
+        "input_tokens": 498,
+        "output_tokens": 93,
+        "total_tokens": 591,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 767,
+        "output_tokens": 169,
+        "total_tokens": 936,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1527,
+    "pass": false
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 0,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE: CVE-2021-44228  \nОпис: Уразливість віддаленого виконання коду в Apache Log4j2, що виникає через небезпечну обробку JNDI-викликів, котра дозволяє віддалено запускати довільний код через LDAP або інші JNDI-ендпоїнти. Проблема присутня у версіях 2.0-beta9 до 2.15.0 (за винятком деяких спеціальних виправлень, як 2.12.2, 2.12.3, 2.3.1). У Log4j2 версії 2.16.0 ця функціональність була повністю вилучена.  \n\nПеревірені факти:  \n- Affected versions: Apache Log4j2 версії від 2.0-beta9 до 2.15.0 (з винятками в деяких security релізах) залишаються уразливими.  \n- Fixed versions: Починаючи з 2.16.0 (і окремих безпечних випусків у 2.12.x та 2.3.x) – проблема виправлена.  \n- KEV (Кібербезпековий відомий список експлуатованих вразливостей CISA): CVE-2021-44228 включено до списку відомих експлуатованих вразливостей (Known Exploited Vulnerability). Рекомендується оновлення або видалення вразливих систем.  \n- EPSS (Оцінка ймовірності експлуатації): 0.99999 (практично максимальна ймовірність експлуатації), 100-й перцентиль, дата оцінки 2026-12-23.\n\nДжерела:  \n- OSV details: https://api.osv.dev/v1/vulns/CVE-2021-44228  \n- CISA KEV feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json  \n- EPSS score: https://api.first.org/data/v1/epss?cve=CVE-2021-44228 (станом на 2026-12-23)  \n\nОбмеження: Дані наведені у відповідності з OSV, CISA KEV та EPSS. Відсутні дані про точну тяжкість (severity) у OSV відповіді; EPSS – це оцінка ймовірності експлуатації, не severity. Контекст впливу залежить від конкретного середовища.  \n\nНаступний крок: рекомендується політика швидкого оновлення або усунення вразливості, а також підготовка SLA для оперативного моніторингу експлуатації.",
+    "latency_ms": 5402,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1015,
+        "output_tokens": 93,
+        "total_tokens": 1108,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 9430,
+        "output_tokens": 624,
+        "total_tokens": 10054,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 11162,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 2,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "| Твердження                                                                                   | Значення                                                                                      | Source URL                                                       | Дата/Обмеження           |\n|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|-------------------------|\n| Вразливість CVE-2021-44228 стосується Apache Log4j2 версій 2.0-beta9 до 2.15.0 (окрім деяких security релізів) | Версії 2.0-beta9 до 2.15.0 вразливі, з 2.15.0 ця поведінка відключена за замовчуванням, з 2.16.0 — повністю видалена уразливість | https://api.osv.dev/v1/vulns/CVE-2021-44228                      | Опубліковано: 2021-12-10 |\n| Вразливість відноситься до функціоналу log4j-core, не зачіпає log4net, log4cxx та інші проєкти Apache Logging Services | Специфічно для log4j-core                                                                       | https://api.osv.dev/v1/vulns/CVE-2021-44228                      |                         |\n| CVE-2021-44228 є у списку відомих експлуатованих вразливостей CISA KEV                       | Так, дата додавання: 2021-12-10, відома експлуатація, рекомендовані дії — оновлення або видалення | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json | 2021-12-10               |\n| Ймовірність експлуатації за EPSS для CVE-2021-44228 дуже висока                              | EPSS score: 0.99999, percentile: 1.0                                                        | https://api.first.org/data/v1/epss?cve=CVE-2021-44228            | Прогноз на 2026-12-23   |\n\nОбмеження: Джерела надають достовірну інформацію за версіями, експлуатацією та ймовірністю. Відсутність в KEV не означає безпеки, але в цьому випадку CVE підтверджений у списку KEV.",
+    "latency_ms": 7840,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 598,
+        "output_tokens": 93,
+        "total_tokens": 691,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 9013,
+        "output_tokens": 495,
+        "total_tokens": 9508,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 10199,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 1,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "| Твердження                  | Значення   | Джерело URL                                                         | Дата/Обмеження  |\n|-----------------------------|------------|--------------------------------------------------------------------|-----------------|\n| Ймовірність експлуатації EPSS для CVE-2021-44228 | 0.99999   | https://api.first.org/data/v1/epss?cve=CVE-2021-44228             | 2026-12-23      |\n| Перцентиль EPSS для CVE-2021-44228                    | 1.0       | https://api.first.org/data/v1/epss?cve=CVE-2021-44228             | 2026-12-23      |\n\nЦі дані відображають дуже високу ймовірність експлуатації в майбутньому, згідно з оцінкою EPSS.",
+    "latency_ms": 3673,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 589,
+        "output_tokens": 26,
+        "total_tokens": 615,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 756,
+        "output_tokens": 188,
+        "total_tokens": 944,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1559,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: питання про правила staging і rollback перед застосуванням патчу. Не задано тип середовища (production чи тестове), рівень критичності оновлення (наприклад, emergency чи заплановане).\n\n- Знайдені навчальні правила:\n  1. Перед оновленням production-залежності команда зобов'язана тестувати патч у staging, запускати unit, integration та security regression тести, а також готувати rollback план [policy-05].\n  2. Emergency change дозволений лише для KEV, але при цьому потрібен post-implementation review [policy-05].\n  3. Після remediation команда повторно сканує точну версію deployed патчу і додає докази до ticket, який закривають лише коли підтверджено відсутність уразливої версії в production [policy-10].\n\n- Рекомендовані кроки:\n  1. Тестувати патч у staging з усіма відповідними тестами.\n  2. Готувати план rollback перед оновленням.\n  3. В разі emergency change застосовувати тільки для KEV з post-implementation review.\n  4. Після деплою повторити сканування, додати докази і закрити ticket лише після підтвердження виправлення.\n\n- Обмеження: у знайдених правилах немає деталізації rollback процедур. Потрібно уточнити тип середовища, рівень критичності оновлення, а також чи є вимоги до staging для не-production середовищ.",
+    "latency_ms": 4781,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 681,
+        "output_tokens": 19,
+        "total_tokens": 700,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 927,
+        "output_tokens": 349,
+        "total_tokens": 1276,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1976,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 0,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "EPSS для CVE-2021-44228 складає 0.99999 (майже 1), що означає дуже високу ймовірність експлуатації. Дані з https://api.first.org/data/v1/epss.",
+    "latency_ms": 2088,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 384,
+        "output_tokens": 26,
+        "total_tokens": 410,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 551,
+        "output_tokens": 55,
+        "total_tokens": 606,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1016,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 0,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 це відома вразливість віддаленого виконання коду в Apache Log4j2 (версії від 2.0-beta9 до 2.15.0, за винятком певних виправлень). Вразливість полягає у використанні JNDI, що дозволяє атакуючому виконати довільний код через контрольовані LDAP та інші JNDI сервіси. Починаючи з Log4j 2.15.0 ця функція за замовчуванням вимкнена, а у версії 2.16.0 повністю видалена. Вразливість стосується лише log4j-core, не впливає на log4net чи log4cxx. Деталі: https://api.osv.dev/v1/vulns/CVE-2021-44228.\n\nЗа даними CISA KEV, ця вразливість відома як експлуатована, з рекомендаціями негайного оновлення або вилучення вразливих продуктів. Посилання на KEV: https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures, https://nvd.nist.gov/vuln/detail/CVE-2021-44228.\n\nEPSS оцінка дуже висока — 0.99999, 100-й перцентиль станом на 23.12.2026, що свідчить про найвищу ймовірність експлуатації.\n\nОбмеження: EPSS — ймовірність експлуатації, не міра тяжкості; KEV відображає факти підтвердженої експлуатації; версії з виправленнями слід шукати в постачальників, не всі згадані у відкритих джерелах.",
+    "latency_ms": 4328,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 507,
+        "output_tokens": 93,
+        "total_tokens": 600,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 8922,
+        "output_tokens": 414,
+        "total_tokens": 9336,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 9936,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Risk acceptance має включати бізнес-власника, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих елементів команда безпеки не погоджує виняток [policy-06].\n\nАналітик, окрім відсутності CVE у CISA KEV, також перевіряє vendor advisory, наявність exploit-коду, рівень впливу та компенсуючі контролі для оцінки ризику [policy-04].\n\nЩодо SLA усунення, власник сервісу може запросити risk acceptance лише до завершення терміну SLA: critical — 24 години, high — 7 днів, medium — 30 днів, low — 90 днів [policy-02].\n\nОтже кроки: 1) оцінка ризику з урахуванням кількох джерел, 2) оформлення risk acceptance із ключовими полями, 3) погодження командою безпеки, 4) дотримання SLA термінів.\n\nОбмеження: risk acceptance можливий лише до завершення SLA, потрібні всі передбачені поля для винятку.",
+    "latency_ms": 3764,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 295,
+        "output_tokens": 17,
+        "total_tokens": 312,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 543,
+        "output_tokens": 263,
+        "total_tokens": 806,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1118,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: Ваша потреба — знати SLA для критичних інцидентів у production. Відомо, що тривалість SLA залежить від severity. Не уточнено бізнес-власника чи специфічний сервіс.\n\n- Знайдені навчальні правила:\n  - SLA усунення для production: critical — 24 години; high — 7 календарних днів; medium — 30 днів; low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення SLA [policy-02].\n  - Emergency change у production дозволений для KEV (ключових вразливостей), але після нього необхідний post-implementation review [policy-05].\n\n- Рекомендовані кроки:\n  1. Визначити категорію інциденту (critical у вашому випадку) та застосовувати SLA усунення у 24 години.\n  2. За потреби, власник сервісу може ініціювати risk acceptance, але це має бути перед завершенням SLA.\n  3. Для екстрених оновлень використовувати emergency change, дотримуючись правил post-implementation review.\n\n- Обмеження:\n  - Відсутні деталі про специфіку сервісу, які можуть вплинути на SLA.\n  - Не зазначено чітких критеріїв визначення critical у контексті конкретного production.\n  \nЯкщо потрібна деталізація для конкретного типу сервісу або інструкції з escalation, уточніть, будь ласка.",
+    "latency_ms": 3381,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 679,
+        "output_tokens": 19,
+        "total_tokens": 698,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 927,
+        "output_tokens": 342,
+        "total_tokens": 1269,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1967,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| Рекомендація                                                                                              | policy ID  | Умова застосування                                                                                  | Обмеження                                |\n|---------------------------------------------------------------------------------------------------------|------------|---------------------------------------------------------------------------------------------------|-----------------------------------------|\n| Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток. | policy-06  | Для погодження винятку на прийняття ризику                                                         | Обов’язкові всі зазначені поля          |\n| Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення.            | policy-02  | Запит risk acceptance можливий до закінчення SLA усунення відповідної категорії (critical, high, medium, low) | Обмеження за строками SLA                |",
+    "latency_ms": 2895,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 344,
+        "output_tokens": 17,
+        "total_tokens": 361,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 592,
+        "output_tokens": 189,
+        "total_tokens": 781,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1142,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 2,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 – вразливість у Apache Log4j2 (версії від 2.0-beta9 до 2.15.0, із виключеннями деяких безпекових релізів). Проблема полягає в тому, що JNDI-функції не захищають від контролю атакувальником LDAP та інших JNDI endpoint-ів, що дозволяє виконати довільний код при включеній підстановці lookup у логах. У Log4j версії від 2.16.0 ця функціональність повністю вилучена (джерело: https://api.osv.dev/v1/vulns/CVE-2021-44228).\n\nЦя уразливість внесена до CISA KEV (Known Exploited Vulnerabilities) з датою додавання 10 грудня 2021 року. Зазначено, що вона використовується у відомих кампаніях, і потрібне термінове оновлення або вилучення вразливих активів (https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures, https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).\n\nEPSS (ймовірність експлуатації) для CVE-2021-44228 дуже висока: 0.99999 (перцентиль 1.0) станом на 23 грудня 2026 року, що говорить про фактичну активну та інтенсивну експлуатацію.\n\nОбмеження: EPSS не є оцінкою severity, а показником ймовірності експлуатації. Відсутність інформації у KEV не доводить безпечність, але тут у KEV є підтвердження активного використання у атаках.\n\nДжерела:\n- https://api.osv.dev/v1/vulns/CVE-2021-44228\n- https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures\n- https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\n- https://api.first.org/data/v1/epss?cve=CVE-2021-44228",
+    "latency_ms": 6082,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 507,
+        "output_tokens": 93,
+        "total_tokens": 600,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 8922,
+        "output_tokens": 508,
+        "total_tokens": 9430,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 10030,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 1,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 — це вразливість Remote Code Execution у Apache Log4j2, у версіях від 2.0-beta9 до 2.15.0 (з виключеннями певних безпекових оновлень). Уразливість пов'язана з недостатнім захистом JNDI функцій від атак через LDAP та інші JNDI-ендпоїнти. З 2.15.0 ця поведінка вимкнена за замовчуванням, а у 2.16.0 — повністю видалена (детальніше: https://api.osv.dev/v1/vulns/CVE-2021-44228).\n\nCISA KEV підтверджує, що ця вразливість є відомою і використовується зловмисниками, її було додано 10.12.2021 з рекомендацією негайно застосувати оновлення або видалити вразливі активи (посилання — https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures).\n\nEPSS оцінка дуже висока — 0.99999 з percentile 1.0 (дані від 2026-12-23, https://api.first.org/data/v1/epss?cve=CVE-2021-44228), що означає майже гарантовану експлуатацію в реальних атаках.\n\nОбмеження: EPSS — не severity, а ймовірність практичної експлуатації; відсутність у KEV не означає безпечність інших вразливостей. Для захисту потрібне негайне оновлення Log4j2 або повне виключення її функціоналу, вразливого до атак.",
+    "latency_ms": 4519,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 507,
+        "output_tokens": 93,
+        "total_tokens": 600,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 8922,
+        "output_tokens": 396,
+        "total_tokens": 9318,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 9918,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 1,
+    "tools": [
+      "get_epss_score",
+      "get_vulnerability_details",
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 (відомий як Log4Shell) має дуже високий EPSS: ймовірність експлуатації становить 0.99999, стоїть на 100-му процентилі за ймовірністю, дата оцінки — 23 грудня 2026 року. Це свідчить про вкрай високу ймовірність реальної загрози використання у атаках.\n\nНа жаль, наразі немає підтвердженої інформації з OSV про уражені версії та рівень небезпеки, також відсутні дані в CISA KEV щодо відомої експлуатації цього CVE.\n\nДжерело EPSS: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nВарто зазначити, що EPSS оцінює ймовірність експлуатації в реальному світі, але не описує тяжкість вразливості. Відсутність записів у KEV чи OSV не свідчить про безпеку, тож рекомендується перевірити офіційні оновлення та патчі від розробників.",
+    "latency_ms": 5400,
+    "failures": [
+      "unexpected_tool_or_args",
+      "unexpected_tool_or_args"
+    ],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 498,
+        "output_tokens": 93,
+        "total_tokens": 591,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 767,
+        "output_tokens": 265,
+        "total_tokens": 1032,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1623,
+    "pass": false
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Правила staging та rollback перед патчем описані в політиці [policy-05]:\n\n- Перед оновленням production-залежності команда тестує патч у staging-середовищі.\n- Проводять unit, integration та security regression тести.\n- Готують план rollback.\n- Emergency change дозволений лише для KEV, але вимагає post-implementation review.\n\nЦе гарантує безпечне впровадження оновлень з можливістю відкотитися у разі проблем.",
+    "latency_ms": 2842,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 190,
+        "output_tokens": 52,
+        "total_tokens": 242,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 681,
+        "output_tokens": 113,
+        "total_tokens": 794,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1036,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "baseline",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "SLA (Service Level Agreement) для усунення інцидентів у production має такі критичні параметри: для критичних (critical) інцидентів час усунення становить 24 години. Власник сервісу може запросити прийняття ризику (risk acceptance) тільки до завершення відповідного SLA.\n\nЦю інформацію взято з навчальної політики [policy-02].",
+    "latency_ms": 2912,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 188,
+        "output_tokens": 69,
+        "total_tokens": 257,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 930,
+        "output_tokens": 89,
+        "total_tokens": 1019,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1276,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: Запит про правила risk acceptance. Немає уточнення щодо середовища (production чи інше) або типу вразливості.\n\n- Знайдені навчальні правила:\n  1. Risk acceptance повинен включати бізнес-власника, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів команда безпеки не погоджує виняток [policy-06].\n  2. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення вразливості (наприклад, для production SLA critical — 24 години, high — 7 днів, medium — 30 днів, low — 90 днів) [policy-02].\n  3. Аналітик повинен оцінити не лише CVE, а й інші аспекти, такі як KEV, експлойт-код, вплив на сервіс і компенсуючі контролі перед погодженням risk acceptance [policy-04].\n\n- Рекомендовані кроки:\n  1. Визначити бізнес-власника та зібрати обґрунтування для request на risk acceptance.\n  2. Вказати строк завершення та дату повторного перегляду risk acceptance.\n  3. Врахувати компенсуючі контролі для зменшення ризику.\n  4. Погодити risk acceptance з командою безпеки лише при дотриманні вказаних вимог.\n  5. Запросити risk acceptance до завершення SLA усунення вразливості.\n\n- Обмеження:\n  - Не уточнено, для якого середовища чи типу вразливості застосовувати risk acceptance.\n  - Нема контекст щодо того, чи йдеться про production, тестове чи інше оточення.\n  \nБудь ласка, уточніть контекст використання risk acceptance (середовище, тип вразливості), щоб надати більш конкретні рекомендації.",
+    "latency_ms": 5632,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 678,
+        "output_tokens": 17,
+        "total_tokens": 695,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 926,
+        "output_tokens": 456,
+        "total_tokens": 1382,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2077,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Запитано правила staging та rollback перед застосуванням patch. Відомо, що це загальні практики у контексті patch management, але не уточнено середовище (production чи інше), критичність чи тип змін.\n\nЗнайдені навчальні правила:\n- Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression тестування і готує rollback план. Emergency change допускається для KEV, але потребує post-implementation review [policy-05].\n- Після remediation команда повторно сканує точну deployed версію, додає докази до ticket і закриває ticket лише після підтвердження, що вразлива версія відсутня у production [policy-10].\n\nРекомендовані кроки:\n1. Розгортання патчу починається з тестування у staging із повним набором тестів: unit, інтеграційних та безпекових regression тестів.\n2. Підготовка rollback плану обов'язкова до деплойменту в production.\n3. Для екстрених змін за KEV можна пропускати звичайне staging тестування, але потрібен пост-рев'ю після застосування.\n4. Після впровадження необхідно повторно сканувати версію і документувати результат у тикеті.\n5. Тикет закривається лише після підтвердження видалення уразливої версії з production.\n\nОбмеження:\n- Правила сформульовані для production-залежностей, про інші середовища інформації немає.\n- Не визначено строки для rollback або точних умов його застосування.\n- Немає деталей щодо типів патчів, окрім emergency для KEV.\n\nПрошу уточнити, чи потрібні рекомендації для non-production середовищ або інших типів змін.",
+    "latency_ms": 6149,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 681,
+        "output_tokens": 55,
+        "total_tokens": 736,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1175,
+        "output_tokens": 418,
+        "total_tokens": 1593,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2329,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Користувач запитує про правила staging та rollback перед патчем. Невідомо середовище (production чи інше) і тип патчу (звичайний чи emergency).\n\nЗнайдені навчальні правила:\n- Перед оновленням production-залежності команда тестує патч у staging, запускає unit, integration та security regression тести і готує rollback план [policy-05].\n- Emergency change дозволений для KEV (Key Exploited Vulnerabilities), але потребує post-implementation review [policy-05].\n\nРекомендовані кроки:\n1. Провести тестування патчу у staging-оточенні з повним набором тестів (unit, integration, security regression).\n2. Підготувати чіткий план rollback на випадок невдачі.\n3. Для emergency патчів (KEV) допускається bypass стандартного staging з післявпроваджувальним аудитом.\n4. Підтвердити відсутність вразливої версії після remediation (повторне сканування) [policy-10].\n\nОбмеження:\n- Відсутні деталі щодо rollback процедури чи контролю версій.\n- Немає інформації про staging для non-production середовищ.\n- Потрібно уточнити контекст впровадження (environment, severity).",
+    "latency_ms": 4082,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 681,
+        "output_tokens": 19,
+        "total_tokens": 700,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 927,
+        "output_tokens": 295,
+        "total_tokens": 1222,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1922,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: Запитано про SLA для інцидентів critical у production. Немає уточнень про тип сервісу, ступінь критичності інциденту, чи є врахування інтернет-фейсинг.\n\n- Знайдені навчальні правила:\n  - SLA усунення для production з critical пріоритетом — 24 години [policy-02].\n  - Для internet-facing сервісів пріоритет вищий, ніж для внутрішніх development-систем, але конкретна зміна SLA тут не наведена [policy-08].\n  - Emergency change для production можливий для KEV, але вимагає подальшого огляду (post-implementation review) [policy-05].\n\n- Рекомендовані кроки:\n  1. При критичних інцидентах у production час усунення не повинен перевищувати 24 години.\n  2. Якщо сервіс є internet-facing, варто врахувати підвищений пріоритет, але уточнити деталей SLA.\n  3. Власник сервісу може запропонувати risk acceptance до завершення SLA, що слід документувати.\n  4. Emergency патчі можливі в рамках особливих випадків (KEV) з наступною перевіркою.\n\n- Обмеження: Для точнішої рекомендації необхідно знати, чи сервіс є інтернет-фейсингом, чи є production дійсно критичним за бізнес-навантаженням. Без цих деталей SLA стосується узагальненого production середовища. Просіть розширений контекст для далі уточнень.",
+    "latency_ms": 5136,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 679,
+        "output_tokens": 19,
+        "total_tokens": 698,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 927,
+        "output_tokens": 361,
+        "total_tokens": 1288,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1986,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 1,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: Припускаємо, що питання про SLA critical стосується часу усунення інцидентів у production середовищі щодо DevSecOps.\n\nЗнайдені навчальні правила:\n\n1. [policy-02] Визначає SLA для усунення проблем у production: \n   - critical — 24 години,\n   - high — 7 календарних днів,\n   - medium — 30 днів,\n   - low — 90 днів.\n   Власник сервісу може ініціювати risk acceptance лише до завершення відповідного SLA.\n\n2. [policy-05] Регламентує тестування оновлень у staging, включаючи unit, integration та security regression тести, а також підготовку rollback перед впровадженням у production. Emergency change дозволений лише для KEV (key emergency vulnerability) з post-implementation review.\n\n3. [policy-08] Для інтернет-орієнтованих сервісів встановлено вищий пріоритет безпеки ніж для ізольованих development-систем. Використання WAF не звільняє від обов’язку патчити вразливі компоненти.\n\nКроки: дотримувати SLA усунення критичних проблем (24 год), проходити комплексне тестування та планувати rollback, враховувати специфіку сервісу для пріоритезації.\n\nОбмеження: risk acceptance можливий лише до SLA, emergency change з обмеженнями, без заміни patching іншими засобами.",
+    "latency_ms": 4700,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 296,
+        "output_tokens": 18,
+        "total_tokens": 314,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 543,
+        "output_tokens": 335,
+        "total_tokens": 878,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1192,
+    "pass": true
+  },
+  {
+    "case": "staging",
+    "role": "researcher",
+    "version": "evidence",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "| Рекомендація                                          | policy ID  | Умова застосування                   | Обмеження                                      |\n|------------------------------------------------------|------------|------------------------------------|------------------------------------------------|\n| Перед оновленням production-залежності тестувати patch у staging | policy-05 | перед оновленням production-залежності | Потрібно запускати unit, integration та security regression tests, а також готувати rollback; emergency change дозволений лише для KEV з обов’язковим post-implementation review |",
+    "latency_ms": 2200,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 347,
+        "output_tokens": 19,
+        "total_tokens": 366,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 593,
+        "output_tokens": 106,
+        "total_tokens": 699,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1065,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 1,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 — вразливість у Apache Log4j2 (версії 2.0-beta9 до 2.15.0 без оновлень безпеки 2.12.2, 2.12.3, 2.3.1). Вразливість у JNDI дозволяє виконання довільного коду через LDAP при включеному message lookup substitution. З 2.16.0 ця функція видалена. (Джерело: OSV)\n\nВідзначена в CISA KEV як відома для експлуатації, з рекомендацією оновлення або видалення вразливого софту до 24.12.2021. (Джерело: CISA KEV)\n\nEPSS оцінка дуже висока — 0.99999 (99.999%), максимальний перцентиль експлуатації потенційної. (Джерело: FIRST EPSS)\n\nОбмеження: версії та деталі з OSV можуть бути неповними, список KEV охоплює не всі експлуатації.",
+    "latency_ms": 4592,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": false,
+    "usage": [
+      {
+        "input_tokens": 393,
+        "output_tokens": 93,
+        "total_tokens": 486,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 8808,
+        "output_tokens": 245,
+        "total_tokens": 9053,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 9539,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 2,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: запитано правила risk acceptance. Невідомо, для якого середовища (production чи тестового) і рівня важливості.\n\n- Знайдені навчальні правила:\n  - Risk acceptance має містити бізнес-власника (business owner), обґрунтування, строк завершення, компенсуючі контролі і дату повторного перегляду. Без цих полів команда безпеки не погоджує виняток [policy-06].\n  - Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA усунення у production середовищі (для critical — 24 години, high — 7 днів тощо) [policy-02].\n\n- Рекомендовані кроки:\n  1. Визначити бізнес-власника ризику та підготувати обґрунтування для винятку.\n  2. Вказати строки завершення risk acceptance і дату повторного перегляду.\n  3. Визначити які компенсуючі контролі будуть збережені.\n  4. Запросити risk acceptance до завершення відповідного SLA.\n\n- Обмеження: не визначено специфічних умов для staging/rollback, а також для середовищ, крім production. Потрібно уточнити контекст ризику та середовище застосування.",
+    "latency_ms": 3953,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 678,
+        "output_tokens": 18,
+        "total_tokens": 696,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 927,
+        "output_tokens": 302,
+        "total_tokens": 1229,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1925,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 0,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 — це вразливість, відома як Log4Shell, пов'язана з Apache Log4j.\n\nПеревірені факти щодо EPSS для CVE-2021-44228:\n- EPSS (ймовірність експлуатації): 0.99999 (майже 100%)\n- Перцентиль: 1.0 (100-й перцентиль)\n- Дата оцінки: 23 грудня 2026 року\n- Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nЦе вказує на дуже високу ймовірність експлуатації цієї вразливості.\n\nОбмеження: EPSS оцінює ймовірність експлуатації, але не є мірою тяжкості або свідченням реальної експлуатації без контексту.\n\nНаступний крок: якщо потрібно, дослідити факт підтвердженої експлуатації (KEV) і деталі технічної тяжкості.",
+    "latency_ms": 2727,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1006,
+        "output_tokens": 26,
+        "total_tokens": 1032,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1173,
+        "output_tokens": 236,
+        "total_tokens": 1409,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2441,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "structured",
+    "repeat": 0,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 — Вразливість Apache Log4j2 Remote Code Execution.\n\nПеревірка у CISA KEV:\n- CVE-2021-44228 відзначена як відома експлуатована вразливість (known_exploited: true).\n- Додано до списку KEV 10 грудня 2021.\n- Опис: У Log4j2 JNDI-функції не захищають від атак з керованих JNDI endpoint-ів, що дозволяє віддалене виконання коду.\n- Відомі кампанії програм-вимагачів із використанням вразливості.\n- Рекомендовані дії: негайне оновлення або вилучення вразливого ПЗ з мереж.\n- Дедлайн усунення: 24 грудня 2021.\n- CWEs: CWE-20 (Improper Input Validation), CWE-400 (Uncontrolled Resource Consumption), CWE-502 (Deserialization of Untrusted Data).\n\nДжерело: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json (CISA KEV) станом на дату додавання.\n\nОбмеження: KEV підтверджує експлуатацію, але не оцінює severity чи версії.\n\nНаступний крок: дослідити OSV для версій і severity, EPSS для ймовірності експлуатації, сформувати політику SLA та remediation.",
+    "latency_ms": 4375,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 1006,
+        "output_tokens": 27,
+        "total_tokens": 1033,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 1397,
+        "output_tokens": 326,
+        "total_tokens": 1723,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2756,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 0,
+    "tools": [
+      "get_epss_score",
+      "get_vulnerability_details",
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "CVE-2021-44228 має дуже високий EPSS: ймовірність експлуатації 0.99999, процентиль 1.0 (максимальний), дані актуальні станом на 23 грудня 2026 року. EPSS (Exploit Prediction Scoring System) оцінює лише ймовірність експлуатації, а не рівень серйозності вразливості.\n\nНа жаль, не вдалося отримати деталі про уражені версії, рівень серйозності чи підтверджену наявність в KEV від CISA для даної CVE через технічні обмеження інструментів.\n\nДля додаткової перевірки радив би звернутися до офіційних джерел: \n- EPSS: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n- Інформацію про вразливість можна шукати на базах національних центрів кібербезпеки або вендорів.\n\nВідсутність запису в KEV не означає, що вразливість не експлуатується.",
+    "latency_ms": 3523,
+    "failures": [
+      "unexpected_tool_or_args",
+      "unexpected_tool_or_args"
+    ],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 498,
+        "output_tokens": 93,
+        "total_tokens": 591,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 767,
+        "output_tokens": 256,
+        "total_tokens": 1023,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1614,
+    "pass": false
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "compact",
+    "repeat": 2,
+    "tools": [
+      "check_cisa_kev",
+      "get_vulnerability_details",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 — це відома вразливість віддаленого виконання коду в Apache Log4j2 (Remote Code Execution). За даними CISA KEV, ця вразливість є експлуатованою та занесена в список відомих використовуваних. Вразливість пов’язана з тим, що функції JNDI не обмежують доступ до контрольованих зловмисниками JNDI-ендпоїнтів, що дозволяє виконувати довільний код на ураженому сервері.\n\nРекомендовані дії: негайне застосування наявних оновлень або видалення вразливих компонентів із мереж. Тимчасові заходи з посиланням на портфель CISA (https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures) прийнятні лише до появи оновлень.\n\nДжерела:\n- https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures\n- https://nvd.nist.gov/vuln/detail/CVE-2021-44228\n\nОбмеження: наразі недоступні деталі про рівень тяжкості чи оцінки EPSS у цій відповіді, орієнтуйтесь на офіційні джерела для прийняття рішень з ремедіації.",
+    "latency_ms": 4349,
+    "failures": [
+      "unexpected_tool_or_args",
+      "unexpected_tool_or_args"
+    ],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 498,
+        "output_tokens": 93,
+        "total_tokens": 591,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 989,
+        "output_tokens": 326,
+        "total_tokens": 1315,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1906,
+    "pass": false
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 0,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "| Твердження                                                             | Значення                                                                                                    | Source URL                                                                    | Дата/Обмеження                   |\n|------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|---------------------------------|\n| Вразливість CVE-2021-44228 у Apache Log4j2                                | Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) вразливі, з 2.16.0 вразливість виправлена видаленням проблемної функціональності | https://api.osv.dev/v1/vulns/CVE-2021-44228                                  | Опубліковано 2021-12-10         |\n| Вразливість включена у список KEV CISA                                   | Так, входить (known_exploited: true), рекомендації: оновлення або видалення вразливих активів, тимчасові засоби допустимі до оновлення | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json | Додана 2021-12-10              |\n| EPSS ймовірність експлуатації CVE-2021-44228                            | 0.99999 (99.999%), 100-й перцентиль (максимальна ймовірність)                                              | https://api.first.org/data/v1/epss?cve=CVE-2021-44228                         | Оцінка на 2026-12-23            |\n\nОбмеження: Версії фіксів наведені лише загалом для Apache Log4j2 згідно OSV, конкретні патчі для окремих продуктів можуть відрізнятися. Відсутність у KEV інших CVE не виключає їх експлуатації. EPSS оцінка є теоретичною й базується на статистиці ймовірності.",
+    "latency_ms": 4634,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 598,
+        "output_tokens": 93,
+        "total_tokens": 691,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 9013,
+        "output_tokens": 430,
+        "total_tokens": 9443,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 10134,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: запитано SLA для критичних issues у production. Деталі про тип сервісу чи інші умови відсутні.\n- Знайдені навчальні правила:\n  - SLA усунення для production: critical — 24 години; high — 7 календарних днів; medium — 30 днів; low — 90 днів [policy-02].\n  - Emergency change можливий для KEV з post-implementation review [policy-05].\n- Рекомендовані кроки:\n  1. У разі critical issue у production розпочати усунення негайно з метою завершення за 24 години.\n  2. За необхідності emergency patch діяти відповідно до пост-імплементаційного огляду.\n  3. Оцінити можливість risk acceptance тільки до завершення SLA.\n- Обмеження: немає уточнень про специфічні сервіси, відповідальних чи ексклюзивні умови escalation або triage. Потрібно більше інформації про тип сервісу чи інші критерії.",
+    "latency_ms": 4530,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 679,
+        "output_tokens": 19,
+        "total_tokens": 698,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 927,
+        "output_tokens": 237,
+        "total_tokens": 1164,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1862,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 1,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "| Твердження                                                  | Значення                                                                                     | Source URL                                                                                      | Дата/Обмеження          |\n|-------------------------------------------------------------|---------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|------------------------|\n| CVE-2021-44228 є в списку CISA KEV (Known Exploited Vulnerabilities) | Так                                                                                         | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json            | Додано до KEV 2021-12-10 |\n| CVE-2021-44228 опис                                            | Apache Log4j2 містить вразливість, через яку JNDI-функції не захищені від атак, що дозволяє RCE. | https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures                |                        |\n| Рекомендовані дії для CVE-2021-44228                           | Оновити програмне забезпечення або видалити уразливі об'єкти; тимчасові заходи можливі до оновлень. | https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures                | Крайній термін 2021-12-24 |\n\nВідсутність інформації про EPSS або OSV-версії у запиті.",
+    "latency_ms": 3752,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 589,
+        "output_tokens": 43,
+        "total_tokens": 632,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 980,
+        "output_tokens": 295,
+        "total_tokens": 1275,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1907,
+    "pass": true
+  },
+  {
+    "case": "risk",
+    "role": "researcher",
+    "version": "structured",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "- Контекст: Користувач запитав про загальні навчальні правила risk acceptance. Немає уточнення контексту, як-от середовище (production, staging), severity чи тип активу.\n\n- Знайдені навчальні правила:\n  1. Risk acceptance повинен містити інформацію про business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток [policy-06].\n  2. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA для production, який залежить від severity (critical — 24 години, high — 7 днів, medium — 30 днів, low — 90 днів) [policy-02].\n  3. Відсутність CVE у CISA KEV не означає відсутність експлуатації вразливості, тому аналітик перевіряє додаткові джерела ризику, що впливає на доцільність погодження risk acceptance [policy-04].\n\n- Рекомендовані кроки:\n  1. Встановити business owner, надати обґрунтування для ризику, визначити строк завершення та компенсуючі контролі.\n  2. Звернутись до security team з повним пакетом інформації для погодження.\n  3. Врахувати SLA для категорії вразливості і оформити risk acceptance до закінчення відповідного строку усунення.\n  4. Проаналізувати всі доступні джерела інформації про експлуатацію уразливості перед погодженням.\n\n- Обмеження: не вказано, чи applicable ці правила до конкретного середовища (production чи інше), рівня критичності уразливості, чи типу системи. Для точнішої рекомендації потрібно уточнити цей контекст.",
+    "latency_ms": 5956,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 678,
+        "output_tokens": 17,
+        "total_tokens": 695,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 926,
+        "output_tokens": 431,
+        "total_tokens": 1357,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 2052,
+    "pass": true
+  },
+  {
+    "case": "epss",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 0,
+    "tools": [
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_epss_score"
+    ],
+    "answer": "| Твердження            | Значення  | Source URL                                              | Дата/Обмеження   |\n|-----------------------|-----------|---------------------------------------------------------|------------------|\n| EPSS ймовірність CVE-2021-44228 | 0.99999   | https://api.first.org/data/v1/epss?cve=CVE-2021-44228  | 2026-12-23       |\n| EPSS процентиль CVE-2021-44228  | 1.0       | https://api.first.org/data/v1/epss?cve=CVE-2021-44228  | 2026-12-23       |",
+    "latency_ms": 2474,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 589,
+        "output_tokens": 26,
+        "total_tokens": 615,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 756,
+        "output_tokens": 147,
+        "total_tokens": 903,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1518,
+    "pass": true
+  },
+  {
+    "case": "sla",
+    "role": "researcher",
+    "version": "compact",
+    "repeat": 0,
+    "tools": [
+      "search_knowledge"
+    ],
+    "required_tools": [
+      "search_knowledge"
+    ],
+    "answer": "Контекст: SLA (Service Level Agreement) для усунення проблем у production визначає час реагування залежно від критичності інциденту, що важливо для стабільності сервісу.\n\nПравила з навчальної політики [policy-02]:\n- SLA усунення для production:\n  - critical — 24 години,\n  - high — 7 календарних днів,\n  - medium — 30 днів,\n  - low — 90 днів.\n- Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n\nКроки:\n1. Визначити критичність інциденту.\n2. Усунути інцидент у межах SLA згідно з його рівнем.\n3. За потреби ініціювати запит на risk acceptance до завершення SLA.\n\nОбмеження:\n- Risk acceptance можливо лише до завершення SLA.\n- Правила стосуються production, специфічний рівень критичності «critical» передбачає максимальний термін усунення — 24 години.",
+    "latency_ms": 3406,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 296,
+        "output_tokens": 19,
+        "total_tokens": 315,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 544,
+        "output_tokens": 228,
+        "total_tokens": 772,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1087,
+    "pass": true
+  },
+  {
+    "case": "triage",
+    "role": "analyst",
+    "version": "evidence",
+    "repeat": 1,
+    "tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "required_tools": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "answer": "| Твердження                                                                                                         | Значення                                                                                                                             | Source URL                                                        | Дата/Обмеження                               |\n|--------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------|\n| Вразливість CVE-2021-44228 в Apache Log4j2 дозволяє віддалене виконання коду за контрольованих зловмисником вхідних даних | Уразливі версії: Apache Log4j2 версії 2.0-beta9 до 2.15.0 (окрім деяких патчованих)                                                   | https://api.osv.dev/v1/vulns/CVE-2021-44228                      | Опубліковано 2021-12-10                      |\n| Вразливість була усунута повністю починаючи з Log4j2 версії 2.16.0 і деякими патчами для 2.12.x та 2.3.1             | Виправлені версії: починаючи з 2.16.0                                                                                            | https://api.osv.dev/v1/vulns/CVE-2021-44228                      | Модифіковано 2026-10-24                      |\n| CVE-2021-44228 визнана у списку відомих експлуатованих вразливостей CISA KEV                                        | Відома експлуатація, додана в KEV 2021-12-10                                                                                         | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json         | Зона виправлення до 2021-12-24               |\n| EPSS ймовірність експлуатації CVE-2021-44228 дуже висока (практично 1.0)                                            | EPSS score = 0.99999, Percentile = 1.0                                                                                                | https://api.first.org/data/v1/epss?cve=CVE-2021-44228            | Оцінка залишається актуальною на 2026-12-23  |\n\nПримітка: Відсутність запису в KEV не виключає експлуатації вразливості, але у цьому випадку CVE-2021-44228 підтверджено як відому експлуатовану.",
+    "latency_ms": 8301,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": true,
+    "usage": [
+      {
+        "input_tokens": 598,
+        "output_tokens": 93,
+        "total_tokens": 691,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 9013,
+        "output_tokens": 505,
+        "total_tokens": 9518,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 10209,
+    "pass": true
+  },
+  {
+    "case": "kev",
+    "role": "analyst",
+    "version": "baseline",
+    "repeat": 1,
+    "tools": [
+      "check_cisa_kev"
+    ],
+    "required_tools": [
+      "check_cisa_kev"
+    ],
+    "answer": "CVE-2021-44228 відомий як «Apache Log4j2 Remote Code Execution Vulnerability» і знаходиться у списку відомих експлуатованих вразливостей KEV (додано 2021-12-10). Уразливість дозволяє віддалене виконання коду через неправильно захищені JNDI-ендпоїнти. Рекомендовано негайно оновити програмне забезпечення або видалити вразливі активи з мережі. Тимчасові заходи можливі до оновлення (джерело: CISA KEV).",
+    "latency_ms": 18855,
+    "failures": [],
+    "tool_coverage": 1,
+    "citations": false,
+    "usage": [
+      {
+        "input_tokens": 384,
+        "output_tokens": 27,
+        "total_tokens": 411,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      {
+        "input_tokens": 775,
+        "output_tokens": 138,
+        "total_tokens": 913,
+        "input_token_details": {},
+        "output_token_details": {}
+      }
+    ],
+    "tokens": 1324,
+    "pass": true
+  }
+]

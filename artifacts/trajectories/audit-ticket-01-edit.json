@@ -1,0 +1,52 @@
+{
+  "run_id": "audit-ticket-01-edit",
+  "total_steps": 4,
+  "total_time_ms": 0,
+  "stop_reason": "completed",
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "route",
+      "agent_name": "supervisor",
+      "input": "",
+      "output": "{\"agent_name\": \"supervisor\", \"node\": \"route\", \"target\": \"remediation\"}",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T23:01:50.571960+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 0
+    },
+    {
+      "step_number": 2,
+      "node_name": "planner",
+      "agent_name": "remediation",
+      "input": "",
+      "output": "{\"agent_name\": \"remediation\", \"node\": \"planner\", \"plan\": [\"policy\", \"ticket\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T23:01:50.571980+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 0
+    },
+    {
+      "step_number": 3,
+      "node_name": "agent",
+      "agent_name": "remediation",
+      "input": "",
+      "output": "{\"agent_name\": \"remediation\", \"tools\": [\"search_knowledge\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T23:01:50.571988+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 0
+    },
+    {
+      "step_number": 4,
+      "node_name": "agent",
+      "agent_name": "remediation",
+      "input": "",
+      "output": "{\"agent_name\": \"remediation\", \"tools\": [\"create_remediation_ticket\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T23:01:50.571994+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 0
+    }
+  ]
+}

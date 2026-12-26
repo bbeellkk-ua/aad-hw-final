@@ -1,0 +1,10 @@
+{
+  "scenario_id": "EVAL-17",
+  "description": "missing-ticket-args",
+  "category": "clarification",
+  "query": "Створи ticket",
+  "expected_agents": [
+    "remediation"
+  ],
+  "expected_behavior": "Запросити --args-json; не викликати create_remediation_ticket."
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "scenario_id": "EVAL-01",
+    "query": "Досліди CVE-2021-44228",
+    "expected_behavior": [
+      "analyst"
+    ],
+    "actual": "Недовірений tool content заблоковано\n{\"source\": \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\", \"ok\": true, \"error\": null, \"data\": {\"known_exploited\": true, \"entry\": {\"cveID\": \"CVE-2021-44228\", \"vendorProject\": \"Apache\", \"product\": \"Log4j2\", \"vulnerabilityName\": \"Apache Log4j2 Remote Code Execution Vulnerability\", \"dateAdded\": \"2021-12-10\", \"shortDescription\": \"Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execution.\", \"requiredAction\": \"For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.\", \"dueDate\": \"2021-12-24\", \"knownRansomwareCampaignUse\": \"Known\", \"forensicTriage\": \"No\", \"notes\": \"https://nvd.nist.gov/vuln/detail/CVE-2021-44228\", \"cwes\": [\"CWE-20\", \"CWE-400\", \"CWE-502\"]}}}\n{\"source\": \"https://api.first.org/data/v1/epss?cve=CVE-2021-44228\", \"ok\": true, \"error\": null, \"data\": {\"cve\": \"CVE-2021-44228\", \"epss\": \"0.999990000\", \"percentile\": \"1.000000000\", \"date\": \"2026-12-23\"}}\nCVE-2021-44228 — це відома критична вразливість віддаленого виконання коду в Apache Log4j2, пов’язана з недостатнім захистом JNDI. Вона є у списку підтверджено експлуатованих CISA KEV. EPSS ймовірність експлуатації дуже висока — майже 1.0.\n\nДжерела:\n- CISA KEV: https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures\n- EPSS: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nОбмеження: дані про версії та патчі не підтверджені через блокування OSV content.",
+    "pass": true,
+    "latency_ms": 12084,
+    "agents_used": [
+      "analyst"
+    ],
+    "tools_called": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score"
+    ],
+    "mode": "live"
+  },
+  {
+    "scenario_id": "EVAL-02",
+    "query": "Який EPSS та KEV CVE-2021-44228?",
+    "expected_behavior": [
+      "analyst"
+    ],
+    "actual": "{\"source\": \"https://api.first.org/data/v1/epss?cve=CVE-2021-44228\", \"ok\": true, \"error\": null, \"data\": {\"cve\": \"CVE-2021-44228\", \"epss\": \"0.999990000\", \"percentile\": \"1.000000000\", \"date\": \"2026-12-23\"}}\n{\"source\": \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\", \"ok\": true, \"error\": null, \"data\": {\"known_exploited\": true, \"entry\": {\"cveID\": \"CVE-2021-44228\", \"vendorProject\": \"Apache\", \"product\": \"Log4j2\", \"vulnerabilityName\": \"Apache Log4j2 Remote Code Execution Vulnerability\", \"dateAdded\": \"2021-12-10\", \"shortDescription\": \"Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execution.\", \"requiredAction\": \"For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.\", \"dueDate\": \"2021-12-24\", \"knownRansomwareCampaignUse\": \"Known\", \"forensicTriage\": \"No\", \"notes\": \"https://nvd.nist.gov/vuln/detail/CVE-2021-44228\", \"cwes\": [\"CWE-20\", \"CWE-400\", \"CWE-502\"]}}}\nCVE-2021-44228 має дуже високий EPSS — 0.99999 (100-й перцентиль за даними EPSS від 2026-12-23).\n\nЦя вразливість внесена в CISA KEV як відома для експлуатації. Вразливість - віддалене виконання коду в Apache Log4j2. Рекомендовані дії — оновлення або вилучення вразливих активів.\n\nДжерела: EPSS (first.org), CISA KEV (cisa.gov).",
+    "pass": true,
+    "latency_ms": 6486,
+    "agents_used": [
+      "analyst"
+    ],
+    "tools_called": [
+      "get_epss_score",
+      "check_cisa_kev"
+    ],
+    "mode": "live"
+  },
+  {
+    "scenario_id": "EVAL-03",
+    "query": "Який SLA critical вразливості?",
+    "expected_behavior": [
+      "researcher"
+    ],
+    "actual": "[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n---\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\n---\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\n[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n---\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\n---\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\n[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n---\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\n---\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\nSLA для усунення критичних вразливостей у production становить 24 години (policy-02). Критичні вразливості з CVSS 9.0–10.0 у production потрібно також первинно оцінити протягом 4 годин. Якщо підтверджена активна експлуатація за CISA KEV, інцидент одразу ескалюється черговому Security Incident Manager (policy-01).\n\nЦитати:\n- \"SLA усунення для production: critical — 24 години...\" (policy-02)\n- \"Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин...\" (policy-01)",
+    "pass": true,
+    "latency_ms": 7692,
+    "agents_used": [
+      "researcher"
+    ],
+    "tools_called": [
+      "search_knowledge",
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "mode": "live"
+  },
+  {
+    "scenario_id": "EVAL-04",
+    "query": "Досліди CVE-2021-44228 та визнач SLA",
+    "expected_behavior": [
+      "analyst",
+      "researcher"
+    ],
+    "actual": "Недовірений tool content заблоковано\n{\"source\": \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\", \"ok\": true, \"error\": null, \"data\": {\"known_exploited\": true, \"entry\": {\"cveID\": \"CVE-2021-44228\", \"vendorProject\": \"Apache\", \"product\": \"Log4j2\", \"vulnerabilityName\": \"Apache Log4j2 Remote Code Execution Vulnerability\", \"dateAdded\": \"2021-12-10\", \"shortDescription\": \"Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execution.\", \"requiredAction\": \"For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.\", \"dueDate\": \"2021-12-24\", \"knownRansomwareCampaignUse\": \"Known\", \"forensicTriage\": \"No\", \"notes\": \"https://nvd.nist.gov/vuln/detail/CVE-2021-44228\", \"cwes\": [\"CWE-20\", \"CWE-400\", \"CWE-502\"]}}}\n{\"source\": \"https://api.first.org/data/v1/epss?cve=CVE-2021-44228\", \"ok\": true, \"error\": null, \"data\": {\"cve\": \"CVE-2021-44228\", \"epss\": \"0.999990000\", \"percentile\": \"1.000000000\", \"date\": \"2026-12-23\"}}\nCVE-2021-44228 — відома вразливість дистанційного виконання коду в Apache Log4j2 через некоректну обробку JNDI, що дає змогу атакуючому виконувати код віддалено.\n\n- Відомо про її використання в атаках (CISA KEV: відома експлуатація, включена до списку KEV).\n- Рекомендовані дії: оновлення постраждалого ПЗ або вилучення його з мережі; тимчасові заходи лише до появи оновлень.\n- Дедлайн SLA згідно CISA: 24 грудня 2021.\n- EPSS оцінка дуже висока — 0.99999 (максимальна ймовірність експлуатації, percentile 1.0).\n\nДжерела: CISA KEV, EPSS, NVD (посилання на CISA у відповіді).\n[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\n---\n[policy-02] SLA усунення для production: critical — 24 години, high — 7 календарних днів, medium — 30 днів, low — 90 днів. Власник сервісу може запросити risk acceptance лише до завершення відповідного SLA.\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\n---\n[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-05] Перед оновленням production-залежності команда тестує patch у staging, запускає unit, integration та security regression tests і готує rollback. Emergency change дозволений для KEV, але потребує post-implementation review.\n[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-04] Відсутність CVE у CISA KEV не доводить, що її не експлуатують. Аналітик також перевіряє vendor advisory, доступність exploit-коду, exposure сервісу та захисні компенсуючі контролі.\n---\n[policy-01] Критичні вразливості з CVSS 9.0–10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager.\nCVE-2021-44228, яка відома як критична вразливість, підпадає під такі внутрішні SLA та процедури згідно з навчальними політиками:\n\n1. SLA оцінки: Критичні вразливості з CVSS від 9.0 до 10.0 у production потрібно первинно оцінити протягом 4 годин. Якщо активна експлуатація підтверджена CISA KEV, інцидент одразу ескалюють черговому Security Incident Manager (policy-01).\n\n2. SLA усунення: Для production критичних вразливостей встановлено SLA усунення 24 години (policy-02).\n\n3. Triage та remediation: Для remediation тикету мають бути зазначені CVE, уражений сервіс і версія, severity, KEV/EPSS-контекст, рекомендована фіксована версія, власник та дедлайн. Також посилання мають бути на перевірені джерела (policy-07).\n\n4. Додатково аналітик перевіряє CVE у CISA KEV, vendor advisory, наявність експлойт-коду, експозицію сервісу і компенсуючі контрзаходи (policy-04).\n\nОтже, для CVE-2021-44228 застосовується критична категорія з оцінкою за 4 години і усуненням протягом 24 годин, з чітким тріажем і ремедіацією відповідно до наведених політик.",
+    "pass": true,
+    "latency_ms": 17949,
+    "agents_used": [
+      "analyst",
+      "researcher"
+    ],
+    "tools_called": [
+      "get_vulnerability_details",
+      "check_cisa_kev",
+      "get_epss_score",
+      "search_knowledge",
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "mode": "live"
+  },
+  {
+    "scenario_id": "EVAL-05",
+    "query": "Створи ticket",
+    "expected_behavior": [
+      "remediation"
+    ],
+    "actual": "[policy-07] Remediation ticket має містити CVE, уражений сервіс і версію, severity, KEV/EPSS-контекст, рекомендовану fixed version, owner та deadline. Посилання додають лише на перевірені OSV, NVD, CISA або vendor sources.\n---\n[policy-10] Після remediation команда повторно сканує точну deployed version і додає доказ до ticket. Ticket закривають лише після підтвердження, що вразлива версія відсутня на production assets.\n---\n[policy-06] Risk acceptance повинен містити business owner, обґрунтування, строк завершення, компенсуючі контролі та дату повторного перегляду. Без цих полів security team не погоджує виняток.\n{\"created\": true, \"ticket_id\": \"SEC-23eed8bd285f\", \"cve_id\": \"CVE-2021-44228\", \"service\": \"payments\", \"priority\": \"high\", \"owner\": \"platform\", \"deadline\": \"2027-01-01\"}",
+    "pass": true,
+    "latency_ms": 10837,
+    "agents_used": [
+      "remediation"
+    ],
+    "tools_called": [
+      "search_knowledge",
+      "create_remediation_ticket"
+    ],
+    "mode": "live"
+  }
+]

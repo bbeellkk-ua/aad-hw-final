@@ -1,0 +1,65 @@
+name: aad-final
+
+services:
+  mcp:
+    build: .
+    environment:
+      DOMAIN_DB: /data/domain.db
+      CHROMA_PATH: /data/chroma_db
+      MCP_DATA_MODE: ${MCP_DATA_MODE:-demo}
+      MCP_ACTION_KEY: ${MCP_ACTION_KEY:?Set MCP_ACTION_KEY}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["state:/data"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  operator:
+    build: .
+    profiles: [operator]
+    entrypoint: ["python", "src/cli.py"]
+    environment:
+      GRAPH_DB: /data/agent_state.db
+      LIMIT_DB: /data/limits.db
+      DOMAIN_DB: /data/domain.db
+      MCP_URL: http://mcp:8000/mcp
+      MCP_ACTION_KEY: ${MCP_ACTION_KEY:?Set MCP_ACTION_KEY}
+      ARTIFACTS: /artifacts
+      EVAL_MODE: ${EVAL_MODE:-demo}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      LANGFUSE_TRACING: ${LANGFUSE_TRACING:-true}
+      LANGFUSE_BASE_URL: http://langfuse-web:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    volumes: ["state:/data", "./artifacts:/artifacts"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  tests:
+    build: .
+    profiles: [test]
+    command: ["python", "-m", "pytest", "-v", "-p", "no:cacheprovider"]
+  autogen:
+    build:
+      context: .
+      args:
+        REQUIREMENTS: requirements.autogen.txt
+    profiles: [autogen]
+    entrypoint: ["python", "src/mas_autogen.py"]
+    environment:
+      AUTOGEN_STATE: /data/autogen
+      LIMIT_DB: /data/limits.db
+      DOMAIN_DB: /data/domain.db
+      MCP_URL: http://mcp:8000/mcp
+      MCP_ACTION_KEY: ${MCP_ACTION_KEY:?Set MCP_ACTION_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      LANGFUSE_TRACING: ${LANGFUSE_TRACING:-true}
+      LANGFUSE_BASE_URL: http://langfuse-web:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    volumes: ["state:/data"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  state:

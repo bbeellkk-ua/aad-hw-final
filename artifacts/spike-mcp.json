@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "checks": [
+    "list_tools",
+    "call_tool",
+    "invalid_arguments",
+    "list_resources",
+    "read_resource",
+    "list_prompts",
+    "get_prompt",
+    "workbench_state_roundtrip"
+  ],
+  "llm_used": false,
+  "limitations": [
+    "Не перевірено MAS, HITL, стан команди, Langfuse ingestion або контейнерний MCP"
+  ]
+}

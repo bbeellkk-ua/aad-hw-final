@@ -1,0 +1,83 @@
+{
+  "model": "GPT_4_1_MINI",
+  "design": "paired randomized order, same MCP snapshots, single-agent tool loop; not full MAS benchmark",
+  "snapshot_sha256": "00d57c250aaa3ddb65d513b570bc68ebcc56073507cb60ce8629ded2282dc448",
+  "versions": {
+    "baseline": {
+      "n": 18,
+      "pass_rate": 1,
+      "citation_rate": 0.7222222222222222,
+      "mean_tool_coverage": 1,
+      "median_latency_ms": 2977,
+      "mean_tokens": 2466.3333333333335
+    },
+    "structured": {
+      "n": 18,
+      "pass_rate": 1,
+      "citation_rate": 1,
+      "mean_tool_coverage": 1,
+      "median_latency_ms": 4452.5,
+      "mean_tokens": 3706.3888888888887
+    },
+    "compact": {
+      "n": 18,
+      "pass_rate": 0.6666666666666666,
+      "citation_rate": 0.9444444444444444,
+      "mean_tool_coverage": 1,
+      "median_latency_ms": 4288.5,
+      "mean_tokens": 2865.277777777778
+    },
+    "evidence": {
+      "n": 18,
+      "pass_rate": 1,
+      "citation_rate": 1,
+      "mean_tool_coverage": 1,
+      "median_latency_ms": 3271,
+      "mean_tokens": 2818.0555555555557
+    }
+  },
+  "pairwise": [
+    {
+      "left": "baseline",
+      "right": "structured",
+      "n_pairs": 18,
+      "citation_delta_pp": 27.77777777777778,
+      "mean_latency_delta_ms": 441.72222222222223
+    },
+    {
+      "left": "baseline",
+      "right": "compact",
+      "n_pairs": 18,
+      "citation_delta_pp": 22.22222222222222,
+      "mean_latency_delta_ms": 219.88888888888889
+    },
+    {
+      "left": "baseline",
+      "right": "evidence",
+      "n_pairs": 18,
+      "citation_delta_pp": 27.77777777777778,
+      "mean_latency_delta_ms": -183.5
+    },
+    {
+      "left": "structured",
+      "right": "compact",
+      "n_pairs": 18,
+      "citation_delta_pp": -5.555555555555555,
+      "mean_latency_delta_ms": -221.83333333333334
+    },
+    {
+      "left": "structured",
+      "right": "evidence",
+      "n_pairs": 18,
+      "citation_delta_pp": 0,
+      "mean_latency_delta_ms": -625.2222222222222
+    },
+    {
+      "left": "compact",
+      "right": "evidence",
+      "n_pairs": 18,
+      "citation_delta_pp": 5.555555555555555,
+      "mean_latency_delta_ms": -403.3888888888889
+    }
+  ]
+}

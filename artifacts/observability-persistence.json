@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "operation": "backend restart and recovery",
+  "traceId": "54da63f0dc7e63a9111d9c2179eca90e",
+  "observations_after_restart": 5,
+  "startup_race_fixed": "restart unless-stopped for web/worker"
+}

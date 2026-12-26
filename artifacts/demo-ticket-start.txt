@@ -1,0 +1,26 @@
+time="2026-12-24T00:29:56+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-web-1, aad-final-langfuse-worker-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container aad-final-operator-run-21913451da91 Creating 
+ Container aad-final-operator-run-21913451da91 Created 
+{
+  "query": "Створи ticket",
+  "current_agent": "remediation",
+  "results": [],
+  "trajectory": [
+    {
+      "agent_name": "supervisor",
+      "node": "route",
+      "target": "remediation"
+    }
+  ],
+  "step_count": 1,
+  "args": {
+    "cve_id": "CVE-2021-44228",
+    "service": "payments",
+    "priority": "high",
+    "owner": "platform",
+    "deadline": "2027-01-01"
+  },
+  "__interrupt__": [
+    "Interrupt(value={'tool': 'create_remediation_ticket', 'args': {'cve_id': 'CVE-2021-44228', 'service': 'payments', 'priority': 'high', 'owner': 'platform', 'deadline': '2027-01-01'}, 'agent_name': 'remediation', 'actions': ['approve', 'reject', 'edit']}, id='9a5757deaa06fb629081e6a1bff752aa', response_schema=None)"
+  ]
+}

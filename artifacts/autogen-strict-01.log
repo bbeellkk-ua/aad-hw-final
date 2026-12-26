@@ -1,0 +1,263 @@
+time="2026-12-24T01:08:39+02:00" level=warning msg="Found orphan containers (aad-final-langfuse-worker-1, aad-final-langfuse-web-1, aad-final-minio-1, aad-final-postgres-1, aad-final-clickhouse-1, aad-final-redis-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Image aad-final-autogen Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 416B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 100B done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 20.07kB 0.0s done
+#6 DONE 0.0s
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [3/8] COPY requirements*.txt ./
+#8 CACHED
+
+#9 [4/8] RUN pip install --no-cache-dir -r requirements.autogen.txt
+#9 CACHED
+
+#10 [5/8] COPY src /app/src
+#10 DONE 0.1s
+
+#11 [6/8] COPY test /app/test
+#11 DONE 0.0s
+
+#12 [7/8] COPY pytest.ini /app/
+#12 DONE 0.0s
+
+#13 [8/8] RUN useradd --uid 10001 --create-home agent && mkdir /data /artifacts && chown agent /data /artifacts
+#13 DONE 0.3s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 writing image sha256:48550f00297ad32350b22ebaad403fd16eda9e1a893206ab48eee867cdcd94c7 done
+#14 naming to docker.io/library/aad-final-autogen done
+#14 DONE 0.1s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image aad-final-autogen Built 
+ Container aad-final-autogen-run-eabb12904350 Creating 
+ Container aad-final-autogen-run-eabb12904350 Created 
+{
+  "team": {
+    "type": "TeamState",
+    "version": "1.0.0",
+    "agent_states": {
+      "analyst": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": [
+              {
+                "content": "Отримай EPSS CVE-2021-44228",
+                "source": "user",
+                "type": "UserMessage"
+              },
+              {
+                "content": [
+                  {
+                    "id": "call_vbGxri2xl2XLG4FBiWT2Zbmk",
+                    "arguments": "{\"cve_id\":\"CVE-2021-44228\"}",
+                    "name": "get_epss_score"
+                  }
+                ],
+                "thought": "[SECRET_REDACTED]",
+                "source": "analyst",
+                "type": "AssistantMessage"
+              },
+              {
+                "content": [
+                  {
+                    "content": "type='ToolResult' name='get_epss_score' result=[TextResultContent(type='TextResultContent', content='{\"source\": \"https://api.first.org/data/v1/epss?cve=CVE-2021-44228\", \"ok\": true, \"error\": null, \"data\": {\"cve\": \"CVE-2021-44228\", \"epss\": \"0.999990000\", \"percentile\": \"1.000000000\", \"date\": \"2026-12-23\"}}')] is_error=False",
+                    "name": "get_epss_score",
+                    "call_id": "call_vbGxri2xl2XLG4FBiWT2Zbmk",
+                    "is_error": false
+                  }
+                ],
+                "type": "FunctionExecutionResultMessage"
+              },
+              {
+                "content": "EPSS для CVE-2021-44228 дуже високий — 0.99999 (99.999%) з перцентилем 1.0, станом на 2026-12-23. Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nDONE",
+                "thought": "[SECRET_REDACTED]",
+                "source": "analyst",
+                "type": "AssistantMessage"
+              }
+            ]
+          }
+        },
+        "message_buffer": []
+      },
+      "researcher": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "03307a0d-4d14-4f43-a808-db442ff89823",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:44.060359Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "113ab569-82d2-4a74-8866-1d825ce376c5",
+            "source": "analyst",
+            "models_usage": {
+              "prompt_tokens": 569,
+              "completion_tokens": 76
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:46.996298Z",
+            "content": "EPSS для CVE-2021-44228 дуже високий — 0.99999 (99.999%) з перцентилем 1.0, станом на 2026-12-23. Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "remediation": {
+        "type": "ChatAgentContainerState",
+        "version": "1.0.0",
+        "agent_state": {
+          "type": "AssistantAgentState",
+          "version": "1.0.0",
+          "llm_context": {
+            "messages": []
+          }
+        },
+        "message_buffer": [
+          {
+            "id": "03307a0d-4d14-4f43-a808-db442ff89823",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:44.060359Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "113ab569-82d2-4a74-8866-1d825ce376c5",
+            "source": "analyst",
+            "models_usage": {
+              "prompt_tokens": 569,
+              "completion_tokens": 76
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:46.996298Z",
+            "content": "EPSS для CVE-2021-44228 дуже високий — 0.99999 (99.999%) з перцентилем 1.0, станом на 2026-12-23. Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nDONE",
+            "type": "TextMessage"
+          }
+        ]
+      },
+      "SelectorGroupChatManager": {
+        "type": "SelectorManagerState",
+        "version": "1.0.0",
+        "message_thread": [
+          {
+            "id": "03307a0d-4d14-4f43-a808-db442ff89823",
+            "source": "user",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:44.060359Z",
+            "content": "Отримай EPSS CVE-2021-44228",
+            "type": "TextMessage"
+          },
+          {
+            "id": "4349244e-a372-4079-b2cf-4fd466c3cb6d",
+            "source": "analyst",
+            "models_usage": {
+              "prompt_tokens": 417,
+              "completion_tokens": 26
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:45.751544Z",
+            "content": [
+              {
+                "id": "call_vbGxri2xl2XLG4FBiWT2Zbmk",
+                "arguments": "{\"cve_id\":\"CVE-2021-44228\"}",
+                "name": "get_epss_score"
+              }
+            ],
+            "type": "ToolCallRequestEvent"
+          },
+          {
+            "id": "8ffde078-1546-4910-aad9-9d8df77c1ed2",
+            "source": "analyst",
+            "models_usage": null,
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:45.969544Z",
+            "content": [
+              {
+                "content": "type='ToolResult' name='get_epss_score' result=[TextResultContent(type='TextResultContent', content='{\"source\": \"https://api.first.org/data/v1/epss?cve=CVE-2021-44228\", \"ok\": true, \"error\": null, \"data\": {\"cve\": \"CVE-2021-44228\", \"epss\": \"0.999990000\", \"percentile\": \"1.000000000\", \"date\": \"2026-12-23\"}}')] is_error=False",
+                "name": "get_epss_score",
+                "call_id": "call_vbGxri2xl2XLG4FBiWT2Zbmk",
+                "is_error": false
+              }
+            ],
+            "type": "ToolCallExecutionEvent"
+          },
+          {
+            "id": "113ab569-82d2-4a74-8866-1d825ce376c5",
+            "source": "analyst",
+            "models_usage": {
+              "prompt_tokens": 569,
+              "completion_tokens": 76
+            },
+            "metadata": {},
+            "created_at": "2026-12-23T23:08:46.996298Z",
+            "content": "EPSS для CVE-2021-44228 дуже високий — 0.99999 (99.999%) з перцентилем 1.0, станом на 2026-12-23. Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\n\nDONE",
+            "type": "TextMessage"
+          }
+        ],
+        "current_turn": 0,
+        "previous_speaker": "analyst"
+      }
+    }
+  },
+  "query": "Отримай EPSS CVE-2021-44228",
+  "result": "messages=[TextMessage(id='03307a0d-4d14-4f43-a808-db442ff89823', source='user', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 23, 8, 44, 60359, tzinfo=datetime.timezone.utc), content='Отримай EPSS CVE-2021-44228', type='TextMessage'), ToolCallRequestEvent(id='4349244e-a372-4079-b2cf-4fd466c3cb6d', source='analyst', models_usage=RequestUsage(prompt_tokens=417, completion_tokens=26), metadata={}, created_at=datetime.datetime(2026, 12, 23, 23, 8, 45, 751544, tzinfo=datetime.timezone.utc), content=[FunctionCall(id='call_vbGxri2xl2XLG4FBiWT2Zbmk', arguments='{\"cve_id\":\"CVE-2021-44228\"}', name='get_epss_score')], type='ToolCallRequestEvent'), ToolCallExecutionEvent(id='8ffde078-1546-4910-aad9-9d8df77c1ed2', source='analyst', models_usage=None, metadata={}, created_at=datetime.datetime(2026, 12, 23, 23, 8, 45, 969544, tzinfo=datetime.timezone.utc), content=[FunctionExecutionResult(content='type=\\'ToolResult\\' name=\\'get_epss_score\\' result=[TextResultContent(type=\\'TextResultContent\\', content=\\'{\"source\": \"https://api.first.org/data/v1/epss?cve=CVE-2021-44228\", \"ok\": true, \"error\": null, \"data\": {\"cve\": \"CVE-2021-44228\", \"epss\": \"0.999990000\", \"percentile\": \"1.000000000\", \"date\": \"2026-12-23\"}}\\')] is_error=False', name='get_epss_score', call_id='call_vbGxri2xl2XLG4FBiWT2Zbmk', is_error=False)], type='ToolCallExecutionEvent'), TextMessage(id='113ab569-82d2-4a74-8866-1d825ce376c5', source='analyst', models_usage=RequestUsage(prompt_tokens=569, completion_tokens=76), metadata={}, created_at=datetime.datetime(2026, 12, 23, 23, 8, 46, 996298, tzinfo=datetime.timezone.utc), content='EPSS для CVE-2021-44228 дуже високий — 0.99999 (99.999%) з перцентилем 1.0, станом на 2026-12-23. Джерело: https://api.first.org/data/v1/epss?cve=CVE-2021-44228\\n\\nDONE', type='TextMessage')] stop_reason=\"Text 'DONE' mentioned\"",
+  "pending": false,
+  "metrics": {
+    "latency_ms": 3025,
+    "tokens": {
+      "prompt": 1141,
+      "completion": 105
+    },
+    "agents_used": [
+      "analyst"
+    ],
+    "tools_called": [
+      "get_epss_score"
+    ]
+  },
+  "assessment": {
+    "status": "pass",
+    "missing_tools": [],
+    "pass": true
+  }
+}
